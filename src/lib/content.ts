@@ -88,8 +88,8 @@ export const flagship = {
   image: "/work/toffeeos.webp",
   features: [
     {
-      title: "Till and kitchen in step.",
-      body: "Orders reach the kitchen screen as they’re placed, through Supabase Realtime, on one multi-tenant codebase.",
+      title: "Keeps selling through outages.",
+      body: "Keeps taking orders and cash payments during internet outages, then syncs when the connection is back.",
     },
     {
       title: "Tax, handled.",

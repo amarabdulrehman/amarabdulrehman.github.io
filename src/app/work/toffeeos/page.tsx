@@ -31,7 +31,7 @@ const CHAPTERS = [
 ] as const;
 
 const MODULES = [
-  ["POS", "Takes orders with cash and card payments."],
+  ["POS", "Takes orders with cash and card payments, and keeps taking orders and cash payments during internet outages."],
   ["Kitchen display", "Orders reach the kitchen screen as they’re placed."],
   ["Inventory", "Stock tracked against what’s actually sold."],
   ["Delivery riders", "Delivery orders assigned and tracked."],
@@ -134,6 +134,10 @@ export default function ToffeeOSCaseStudy() {
               <p>
                 <strong>Supabase Realtime</strong> pushes each change out to the kitchen display and every other screen in the café,
                 so the kitchen sees an order as soon as the till takes it.
+              </p>
+              <p>
+                If the internet goes down, the till <strong>keeps taking orders and cash payments</strong>, then syncs them when
+                the connection is back.
               </p>
               <dl className="mt-2 overflow-hidden rounded-2xl border border-line">
                 {ARCHITECTURE.map(([k, v]) => (
