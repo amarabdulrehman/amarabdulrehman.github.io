@@ -57,7 +57,7 @@ export function Flagship() {
               <div className="min-w-0 p-5 sm:p-7">
                 <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-[22px] font-semibold tracking-[-0.02em]">Break my system.</h3>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">offline-first sync · live sim</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">transaction safety · live sim</p>
                 </div>
                 <ChaosLab
                   aside={

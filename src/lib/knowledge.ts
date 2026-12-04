@@ -15,6 +15,7 @@ import {
   stats,
   websites,
 } from "./content";
+import { offerPath, offers } from "./offers";
 
 /** Turns the site content into the chatbot's system prompt. */
 export function buildSystemPrompt(): string {
@@ -55,6 +56,12 @@ export function buildSystemPrompt(): string {
   push("- Never say the details were sent: only the visitor pressing Send in the card sends them.");
   push("- Never ask for passwords, payment details, ID numbers or anything sensitive.");
   push(`- If someone prefers chatting or wants a faster reply, share Amar's WhatsApp: ${profile.whatsappUrl} (${profile.whatsapp}).`);
+  push();
+  push("WORK WITH KRIMSOLS (Amar's software company; send potential clients to the page that fits them)");
+  offers.forEach((o) => push(`- ${o.name} (${o.kicker.split(" · ")[0]}): ${o.description} Page: ${profile.site}${offerPath(o.slug)}`));
+  push("- Agency owners who need overflow or white-label work → the white-label page. Founders who need a first version built → the MVP page. Clinics, real estate, home services or ecommerce businesses losing enquiries to slow replies → the AI front desk page.");
+  push("- When talking about these offers, speak for Krimsols as 'we'; never use the word 'team'. Name only Amar, except that Meow Meow AI Front Desk was built with Nabeel Ahmad.");
+  push("- No prices, rates, start dates or availability promises for these offers: Amar quotes each project by its scope.");
   push();
   push("PROFILE");
   push(`${profile.name}, ${profile.role}, ${profile.location}. ${profile.availability}. ${profile.timezone}. Graduating ${profile.graduation}.`);

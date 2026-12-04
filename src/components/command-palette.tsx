@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowDownToLine, Clock, CornerDownLeft, FileSearch, Layers, Mail, Sparkles, Target, Terminal, Timer } from "lucide-react";
+import { ArrowDownToLine, Briefcase, Clock, CornerDownLeft, FileSearch, Layers, Mail, Sparkles, Target, Terminal, Timer } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { profile } from "@/lib/content";
+import { offerPath, offers } from "@/lib/offers";
 import { cn } from "@/lib/utils";
 import { useApp } from "./app-state";
 import { useChat } from "./chat/chat-context";
@@ -13,7 +14,7 @@ type Cmd = {
   id: string;
   label: string;
   hint: string;
-  group: "Commands" | "Go to" | "Actions";
+  group: "Commands" | "Go to" | "Work with Krimsols" | "Actions";
   icon: typeof Terminal;
   /** Return true to keep the palette open (e.g. it printed output). */
   run: () => boolean | void;
@@ -59,6 +60,16 @@ export function CommandPalette() {
       { id: "toffeeos", label: "ToffeeOS", hint: "Flagship + live lab", group: "Go to", icon: Layers, run: () => goTo("toffeeos") },
       { id: "work", label: "Selected Work", hint: "RecruitAI, AutoTwin, DentalOS, E-Challan", group: "Go to", icon: Layers, run: () => goTo("work") },
       { id: "sites", label: "Client Sites", hint: "Live production vs. prototypes", group: "Go to", icon: Layers, run: () => goTo("client-sites") },
+      ...offers.map((o): Cmd => ({
+        id: `hire-${o.slug}`,
+        label: o.name,
+        hint: `Work with Krimsols · ${o.kicker.split(" · ")[0]}`,
+        group: "Work with Krimsols",
+        icon: Briefcase,
+        run: () => {
+          window.location.assign(offerPath(o.slug));
+        },
+      })),
       { id: "copy", label: "Copy Email", hint: profile.email, group: "Actions", icon: Mail, run: () => void copy() },
       { id: "cv", label: "Download CV", hint: "PDF", group: "Actions", icon: ArrowDownToLine, run: () => {
         const a = document.createElement("a");

@@ -5,13 +5,12 @@
  */
 
 /**
- * ToffeeOS orders per day across SPILL and Loom, matching the CV ("200+ orders a day").
- * Every "orders a day" claim on the site reads this, so update it here only.
- * Leave `value` null to hide the number.
+ * ToffeeOS orders per day. Keep this null: a per-day figure may only appear when it comes
+ * live from the pulse API (/api/public-pulse, shown in the ToffeeOS status bar). Static copy
+ * uses the cumulative totals in `productionStats` instead.
  */
 export const ordersPerDay: { value: string | null; asOf: string } = {
-  // Matches the CV (Dec 2026). The live pulse widget shows the 30-day average separately.
-  value: "200+",
+  value: null,
   asOf: "Dec 2026",
 };
 const ORDERS = ordersPerDay.value;
@@ -37,7 +36,7 @@ export const profile = {
   graduation: "July 2027",
   headline: "Software that real businesses run on.",
   intro:
-    `I’m Amar, a final-year CS student at COMSATS Islamabad. Two cafés run every order through the restaurant system I built${ORDERS ? ` (${ORDERS} orders a day)` : ""}, and I’ve shipped software for 20+ clients since 2024.`,
+    `I’m Amar, a final-year CS student at COMSATS Islamabad. ToffeeOS, the restaurant system I built, is used at SPILL and Loom, two cafés in Bahawalpur (~5,000 real orders so far), and I’ve shipped software for 20+ clients since 2024.`,
 };
 
 /** The hero's code-style status card. Only facts stated elsewhere on the site. */
@@ -65,14 +64,14 @@ export const stats = [
 
 /** Short proof points on the portrait tile. */
 export const proof = [
-  { strong: "Ships production software.", rest: "ToffeeOS runs two cafés every day." },
+  { strong: "Ships production software.", rest: "ToffeeOS is used at SPILL and Loom, two cafés in Bahawalpur." },
   { strong: "Builds AI that behaves.", rest: "Models read; plain, tested code decides and acts." },
   { strong: "Final-year CS at COMSATS.", rest: "Graduating July 2027." },
 ];
 
 /** The "About" bento numbers: production depth that complements the hero stats. */
 export const productionStats = [
-  { value: "2", label: "cafés live on ToffeeOS: SPILL and Loom" },
+  { value: "2", label: "cafés use ToffeeOS: SPILL and Loom, Bahawalpur" },
   { value: "~5,000", label: "real orders processed in production" },
   { value: "~4,500", label: "real payments processed in production" },
   { value: "3 yrs", label: "shipping software for clients" },
@@ -80,17 +79,17 @@ export const productionStats = [
 
 export const flagship = {
   name: "ToffeeOS",
-  tagline: "Restaurant software two cafés run on every day.",
+  tagline: "Restaurant software used at SPILL and Loom, two cafés in Bahawalpur.",
   summary:
-    "Multi-tenant restaurant software that runs SPILL and Loom in Bahawalpur: the till, the kitchen screen, inventory, delivery riders, QR table ordering and reports.",
+    "Multi-tenant restaurant software used at SPILL and Loom in Bahawalpur: the till, the kitchen screen, inventory, delivery riders, QR table ordering and reports.",
   url: "https://toffeeos.com/",
   caseStudy: "/work/toffeeos",
   caseStudyPdf: "/toffeeos-case-study.pdf",
   image: "/work/toffeeos.webp",
   features: [
     {
-      title: "Works offline.",
-      body: "Keeps taking orders and cash payments when the internet drops, then syncs the moment it’s back.",
+      title: "Till and kitchen in step.",
+      body: "Orders reach the kitchen screen as they’re placed, through Supabase Realtime, on one multi-tenant codebase.",
     },
     {
       title: "Tax, handled.",
@@ -102,7 +101,7 @@ export const flagship = {
     },
   ],
   metrics: [
-    { value: "2", label: "live cafés: SPILL and Loom" },
+    { value: "2", label: "cafés use it: SPILL and Loom" },
     ORDERS
       ? { value: ORDERS, label: "orders a day" }
       : { value: "~5,000", label: "real orders processed" },
@@ -258,7 +257,7 @@ export const websites: Website[] = [
   {
     name: "SPILL",
     kind: "Specialty coffee · Bahawalpur",
-    summary: "Scroll-driven brand story with a QR scan-to-join loyalty card wired into ToffeeOS, the till SPILL rings up every order on.",
+    summary: "Scroll-driven brand story with a QR scan-to-join loyalty card wired into ToffeeOS, the restaurant system used at SPILL.",
     url: "https://spillpk.com/",
     image: "/work/spill.webp",
     accent: "#1d1d1f",

@@ -37,6 +37,10 @@ type ChatCtx = {
   /** Opens the drawer on the Role-Fit tab, optionally pre-filled with a job description. */
   openFit: (jd?: string) => void;
   fitSeed: string | null;
+  /** Opens the drawer on the Ask tab with a question typed into the composer, ready to send or edit. */
+  openAsk: (draft: string) => void;
+  /** The pre-filled question; `n` changes on every call so the same draft can be re-applied. */
+  askDraft: { text: string; n: number } | null;
 };
 
 export type DrawerTab = "fit" | "ask";
@@ -51,6 +55,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const [open, setOpenRaw] = useState(false);
   const [tab, setTab] = useState<DrawerTab>("fit");
   const [fitSeed, setFitSeed] = useState<string | null>(null);
+  const [askDraft, setAskDraft] = useState<{ text: string; n: number } | null>(null);
   const openRef = useRef(false);
   const setOpen = useCallback((v: boolean | ((o: boolean) => boolean)) => {
     const next = typeof v === "function" ? v(openRef.current) : v;
@@ -61,6 +66,12 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const openFit = useCallback((jd?: string) => {
     setTab("fit");
     setFitSeed(jd ?? null);
+    openRef.current = true;
+    setOpenRaw(true);
+  }, []);
+  const openAsk = useCallback((draft: string) => {
+    setAskDraft((d) => ({ text: draft, n: (d?.n ?? 0) + 1 }));
+    setTab("ask");
     openRef.current = true;
     setOpenRaw(true);
   }, []);
@@ -135,7 +146,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     setStatus("idle");
   }, []);
 
-  return <Ctx.Provider value={{ messages, status, error, send, stop, reset, append, open, setOpen, tab, setTab, openFit, fitSeed }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ messages, status, error, send, stop, reset, append, open, setOpen, tab, setTab, openFit, fitSeed, openAsk, askDraft }}>{children}</Ctx.Provider>;
 }
 
 /** For components that may render outside the provider (e.g. the case-study footer). */

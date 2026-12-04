@@ -91,7 +91,7 @@ function Bubble({ m, streaming }: { m: Msg; streaming: boolean }) {
 }
 
 export function ChatPanel({ className, autoFocus }: { className?: string; autoFocus?: boolean }) {
-  const { messages, status, error, send, stop, reset } = useChat();
+  const { messages, status, error, send, stop, reset, askDraft } = useChat();
   const [input, setInput] = useState("");
   const scroller = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
@@ -105,6 +105,17 @@ export function ChatPanel({ className, autoFocus }: { className?: string; autoFo
   useEffect(() => {
     if (autoFocus) field.current?.focus({ preventScroll: true });
   }, [autoFocus]);
+
+  // a page asked to open Ask Amar with a question ready to send (e.g. the /hire offer pages):
+  // copy it into the composer once per request, then focus the field
+  const [appliedDraft, setAppliedDraft] = useState(0);
+  if (askDraft && askDraft.n !== appliedDraft) {
+    setAppliedDraft(askDraft.n);
+    setInput(askDraft.text);
+  }
+  useEffect(() => {
+    if (askDraft) field.current?.focus({ preventScroll: true });
+  }, [askDraft]);
 
   const submit = (text: string) => {
     if (!text.trim() || streaming) return;

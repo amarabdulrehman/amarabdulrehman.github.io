@@ -22,7 +22,10 @@ export type SiteEvent =
   | "Role fit matched"
   | "Role fit pitch copied"
   | "Lead sent"
-  | "Recruiter mode";
+  | "Recruiter mode"
+  | "Offer page view"
+  | "Open offer"
+  | "Offer ask";
 
 export function trackEvent(name: SiteEvent, props?: Record<string, string | number | boolean | null>) {
   try {
@@ -36,6 +39,7 @@ function classify(a: HTMLAnchorElement): [SiteEvent, Record<string, string>?] | 
   const href = a.getAttribute("href") ?? "";
   if (a.hasAttribute("download") || /\.pdf($|\?)/i.test(href)) return ["Download", { file: href.split("/").pop() ?? href }];
   if (href.startsWith("/work/")) return ["Open case study", { path: href.split("#")[0] }];
+  if (href.startsWith("/hire/")) return ["Open offer", { path: href.split("#")[0] }];
   if (href.startsWith("mailto:")) return ["Email link"];
   if (href.includes("wa.me/")) return ["WhatsApp"];
   if (href.includes("linkedin.com")) return ["LinkedIn"];

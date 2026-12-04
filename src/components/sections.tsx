@@ -1,5 +1,7 @@
 import { ArrowDownToLine, ArrowUp, ArrowUpRight, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { experience, profile } from "@/lib/content";
+import { offerPath, offers } from "@/lib/offers";
 import { AskButton } from "./chat/ask-amar";
 import { CopyEmailButton, CopyEmailInline } from "./copy-email";
 import { Reveal } from "./motion";
@@ -127,6 +129,14 @@ export function Footer() {
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-fg">
             GitHub <ArrowUpRight className="size-3" />
           </a>
+          <span className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span className="text-muted/70">Work with Krimsols:</span>
+            {offers.map((o) => (
+              <Link key={o.slug} href={offerPath(o.slug)} className="hover:text-fg">
+                {o.slug === "ai-front-desk" ? "AI front desk" : o.slug === "mvp" ? "MVPs" : "White-label"}
+              </Link>
+            ))}
+          </span>
           <a href="#top" className="inline-flex items-center gap-1 hover:text-fg md:ml-auto">
             Back to top <ArrowUp className="size-3" />
           </a>

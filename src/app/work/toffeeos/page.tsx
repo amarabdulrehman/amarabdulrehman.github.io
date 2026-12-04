@@ -3,11 +3,11 @@ import Image from "next/image";
 import { ArrowUpRight, FileDown } from "lucide-react";
 import { CaseCta, CaseHeader, MoreCaseStudies, Chapter as SharedChapter, ChapterIndex, FactRow } from "@/components/case-study";
 import { Footer } from "@/components/sections";
-import { flagship, ordersPerDay, productionStats, profile } from "@/lib/content";
+import { flagship, productionStats, profile } from "@/lib/content";
 
 const title = "ToffeeOS case study";
 const description =
-  "How Amar Abdur Rehman designed, built, tested and shipped ToffeeOS, a multi-tenant, offline-first café POS that SPILL and Loom run on every day.";
+  "How Amar Abdur Rehman designed, built, tested and shipped ToffeeOS, a multi-tenant café POS used at SPILL and Loom, two cafés in Bahawalpur, with ~5,000 real orders processed.";
 
 export const metadata: Metadata = {
   title: `${title} | ${profile.name}`,
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
 
 const CHAPTERS = [
   { id: "problem", label: "Operational problem" },
-  { id: "offline", label: "Offline-first sync" },
+  { id: "architecture", label: "Architecture" },
   { id: "tax", label: "Automated tax engine" },
   { id: "reliability", label: "CI/CD reliability" },
   { id: "production", label: "Live in production" },
 ] as const;
 
 const MODULES = [
-  ["POS", "Takes orders and cash payments, even while offline."],
+  ["POS", "Takes orders with cash and card payments."],
   ["Kitchen display", "Orders reach the kitchen screen as they’re placed."],
   ["Inventory", "Stock tracked against what’s actually sold."],
   ["Delivery riders", "Delivery orders assigned and tracked."],
@@ -44,7 +44,7 @@ const ARCHITECTURE = [
   ["Data", "Prisma on Supabase Postgres"],
   ["Live updates", "Supabase Realtime"],
   ["Hosting", "Vercel"],
-  ["Resilience", "Offline order & cash capture"],
+  ["Multi-tenant", "Every café its own tenant, one codebase"],
 ] as const;
 
 function Chapter({ n, id, title, children }: { n: number; id: string; title: string; children: React.ReactNode }) {
@@ -68,11 +68,11 @@ export default function ToffeeOSCaseStudy() {
             <span className="text-accent-text">Case study</span> · {flagship.name} · Multi-tenant café POS
           </p>
           <h1 className="mt-6 max-w-3xl text-[clamp(2.25rem,5vw,3.75rem)] font-[650] leading-[1.04] tracking-[-0.045em] text-balance">
-            Restaurant software two cafés run on <span className="text-accent">every day.</span>
+            Restaurant software used at <span className="text-accent">SPILL and Loom.</span>
           </h1>
           <p className="lede mt-6 max-w-2xl text-pretty">
-            How I designed, built, tested and shipped a multi-tenant point-of-sale system while finishing my CS degree, and why it
-            keeps selling when the internet doesn’t.
+            How I designed, built, tested and shipped a multi-tenant point-of-sale system used at SPILL and Loom, two cafés in
+            Bahawalpur, while finishing my CS degree. ~5,000 real orders and ~4,500 payments so far.
           </p>
 
           <FactRow
@@ -104,15 +104,13 @@ export default function ToffeeOSCaseStudy() {
           <ChapterIndex chapters={CHAPTERS} />
 
           <div className="mt-14">
-            <Chapter n={1} id="problem" title="The internet drops. The till can’t.">
+            <Chapter n={1} id="problem" title="Paper and WhatsApp don’t add up.">
               <p>
-                Cafés in Pakistan take orders through a rush hour where the connection can go at any moment, and they still have to
-                charge the right tax on every bill. Most of the local businesses I worked with were running orders on paper and
-                WhatsApp.
+                Most of the local cafés and restaurants I worked with were running orders on paper and WhatsApp, and they still had
+                to charge the right tax on every bill and close the month with numbers they could trust.
               </p>
               <p>
-                A till that stops when the Wi-Fi does means lost orders and a queue at the counter. So the brief was simple:{" "}
-                <strong>keep selling, always, and get the numbers right.</strong>
+                So the brief was simple: <strong>one system from the order to the report, with the numbers right.</strong>
               </p>
               <p>
                 The answer became one system from order to report, built <strong>multi-tenant from day one</strong>: every café is
@@ -128,15 +126,14 @@ export default function ToffeeOSCaseStudy() {
               </ul>
             </Chapter>
 
-            <Chapter n={2} id="offline" title="Offline-first, so the counter never waits on the network.">
+            <Chapter n={2} id="architecture" title="One codebase, every café its own tenant.">
               <p>
-                The POS treats the connection as optional. When the internet drops, it <strong>keeps taking orders and cash
-                payments</strong>, the things a counter can settle without a network, and holds them on the device.
+                Every order is written to <strong>one shared Postgres database</strong> through Prisma, scoped to the café it belongs
+                to, so one tenant can never see another’s data.
               </p>
               <p>
-                The moment the connection is back, those orders <strong>sync to the shared Postgres database</strong>, and Supabase
-                Realtime pushes the changes out to the kitchen display and every other screen in the café. Staff don’t switch modes or
-                re-enter anything; the till just carries on.
+                <strong>Supabase Realtime</strong> pushes each change out to the kitchen display and every other screen in the café,
+                so the kitchen sees an order as soon as the till takes it.
               </p>
               <dl className="mt-2 overflow-hidden rounded-2xl border border-line">
                 {ARCHITECTURE.map(([k, v]) => (
@@ -172,9 +169,9 @@ export default function ToffeeOSCaseStudy() {
               </div>
             </Chapter>
 
-            <Chapter n={4} id="reliability" title="Live cafés don’t get a beta.">
+            <Chapter n={4} id="reliability" title="Real cafés don’t get a beta.">
               <p>
-                People are ringing up sales on this system right now, so every change has to prove itself first.{" "}
+                Real cafés ring up sales on this system, so every change has to prove itself first.{" "}
                 <strong>333 Playwright end-to-end tests and 228 Vitest unit tests</strong> run before every release: 561 checks
                 between a commit and the counter.
               </p>
@@ -196,20 +193,17 @@ export default function ToffeeOSCaseStudy() {
               </div>
             </Chapter>
 
-            <Chapter n={5} id="production" title="Live at SPILL and Loom.">
+            <Chapter n={5} id="production" title="Used at SPILL and Loom.">
               <p>
-                ToffeeOS runs <strong>SPILL and Loom</strong>, two cafés in Bahawalpur, every day: the till, the kitchen screen,
+                ToffeeOS is used at <strong>SPILL and Loom</strong>, two cafés in Bahawalpur: the till, the kitchen screen,
                 inventory, delivery riders, QR table ordering and reports. SPILL’s website also connects to it through a QR
                 scan-to-join loyalty card.
               </p>
-              <ul className={`mt-2 grid gap-px overflow-hidden rounded-2xl border border-line bg-line ${ordersPerDay.value ? "grid-cols-2" : "sm:grid-cols-3"}`}>
+              <ul className="mt-2 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
                 {[
-                  ...(ordersPerDay.value
-                    ? [{ value: ordersPerDay.value, label: "orders a day across both cafés" }]
-                    : []),
                   { value: orders.value, label: orders.label },
                   { value: payments.value, label: payments.label },
-                  { value: cafes.value, label: "cafés live, one codebase" },
+                  { value: cafes.value, label: "cafés, one codebase" },
                 ].map((m) => (
                   <li key={m.label} className="flex flex-col bg-card p-6">
                     <span className="text-[34px] font-semibold leading-none tracking-[-0.04em] text-fg tabular-nums">{m.value}</span>{" "}
