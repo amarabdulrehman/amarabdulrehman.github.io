@@ -5,15 +5,14 @@
  */
 
 /**
- * ToffeeOS orders per day: the 30-day average across SPILL and Loom, from the
- * ToffeeOS pulse endpoint (`avgDailyOrders30d`). Every "orders a day" claim on
- * the site reads this, so update it here only. Leave `value` null to hide the number.
+ * ToffeeOS orders per day across SPILL and Loom, matching the CV ("200+ orders a day").
+ * Every "orders a day" claim on the site reads this, so update it here only.
+ * Leave `value` null to hide the number.
  */
 export const ordersPerDay: { value: string | null; asOf: string } = {
-  // pulse avgDailyOrders30d = 82.4 on 2026-11-21, 79 on 2026-11-22 (ACTIVE tenants, voided/cancelled excluded).
-  // "~80" stays true while the live average drifts a little either side of 80; never use "80+".
-  value: "~80",
-  asOf: "Nov 2026",
+  // Matches the CV (Dec 2026). The live pulse widget shows the 30-day average separately.
+  value: "200+",
+  asOf: "Dec 2026",
 };
 const ORDERS = ordersPerDay.value;
 
@@ -30,22 +29,22 @@ export const profile = {
   whatsapp: "+92 329 1555121",
   whatsappUrl: "https://wa.me/923291555121",
   portrait: "/amar-cutout.webp",
-  availability: "Available for remote engineering roles (30–40 hrs/week)",
-  hours: "30–40 hrs/week",
+  availability: "Available now for remote roles, full-time or contract",
+  hours: "full-time or contract",
   /** Same wording everywhere: hero pill, 15s mode, Contact, matcher pitch, chatbot. */
-  overlap: "overlaps fully with European hours and about 4 hours with US hours",
-  timezone: "Islamabad, PK (UTC+5) · overlaps fully with European hours and about 4 hours with US hours",
+  overlap: "open to US, UK and EU hours",
+  timezone: "Islamabad, PK (UTC+5) · open to US, UK and EU hours",
   graduation: "July 2027",
   headline: "Software that real businesses run on.",
   intro:
-    `I’m Amar, a final-year CS student at COMSATS Islamabad. Two cafés run every order through the restaurant system I built${ORDERS ? ` (${ORDERS} orders a day, 30-day avg)` : ""}, and I’ve shipped software for 20+ clients since 2024.`,
+    `I’m Amar, a final-year CS student at COMSATS Islamabad. Two cafés run every order through the restaurant system I built${ORDERS ? ` (${ORDERS} orders a day)` : ""}, and I’ve shipped software for 20+ clients since 2024.`,
 };
 
 /** The hero's code-style status card. Only facts stated elsewhere on the site. */
 export const config: { key: string; value: string | string[] }[] = [
   { key: "role", value: "Full-stack & Python engineer" },
   { key: "based", value: "Islamabad, PK · UTC+5" },
-  { key: "status", value: "Open to remote roles · 30–40 hrs/week" },
+  { key: "status", value: "Open to remote roles · full-time or contract" },
   { key: "shipping", value: ["ToffeeOS", "RecruitAI", "Meow Meow AI"] },
   { key: "clients", value: "20+ since 2024" },
   { key: "graduating", value: "July 2027 · COMSATS" },
@@ -57,7 +56,7 @@ export const config: { key: string; value: string | string[] }[] = [
  */
 export const stats = [
   ORDERS
-    ? { value: ORDERS, label: "orders a day on ToffeeOS (30-day avg)" }
+    ? { value: ORDERS, label: "orders a day on ToffeeOS" }
     : { value: "~5,000", label: "real orders processed on ToffeeOS" },
   { value: "561", label: "automated tests before every release" },
   { value: "1,000", label: "resumes ranked in a single batch" },
@@ -105,7 +104,7 @@ export const flagship = {
   metrics: [
     { value: "2", label: "live cafés: SPILL and Loom" },
     ORDERS
-      ? { value: ORDERS, label: "orders a day (30-day avg)" }
+      ? { value: ORDERS, label: "orders a day" }
       : { value: "~5,000", label: "real orders processed" },
     { value: "561", label: "tests before every release" },
   ],
@@ -302,7 +301,7 @@ export const botExtras: string[] = [
   "Looking for remote, paid roles at fast-moving startups and product teams. Open to junior full-stack, frontend, backend, AI/automation engineering, n8n development, computer vision / ML engineering, QA and test automation, AI training and evaluation, developer support, and agency web development.",
   "Contract, part-time or full-time all work for him. He's most useful where software meets real small businesses: restaurants, retail, clinics and services.",
   // Availability
-  "Available now, with no notice period, for 30–40 hours a week alongside his final year. Works remotely from Islamabad (Pakistan Standard Time, UTC+5): overlaps fully with European hours and about 4 hours with US hours.",
+  "Available now, with no notice period, for full-time or contract roles. Works remotely from Islamabad (Pakistan Standard Time, UTC+5) and is open to working US, UK or EU hours.",
   "Happy to start with a paid trial project to prove himself. Paid internships are fine; he doesn't do unpaid work.",
   // Story
   "Has built software for real clients for about 3 years: web developer at Evangeline Media (2023–2025), then founded Krimsols, a software company in Islamabad that has delivered work for 20+ clients since 2024.",
@@ -315,6 +314,8 @@ export const botExtras: string[] = [
   // Proudest work and what's next
   "ToffeeOS (Next.js, TypeScript, Postgres) has processed about 5,000 real orders and 4,500 real payments in production.",
   "Also built a construction-tracking desktop app with cloud backup.",
+  "Also built amnawebart.vercel.app, a gallery and portfolio site for Amna Mir, a painter in Islamabad who sells original paintings and hand-painted gifts.",
+  "Lead Desk replies to each enquiry in the customer's language (English, Roman Urdu or Arabic) in 6–9 seconds.",
   // Status of specific projects (answer plainly if asked)
   "Lead Desk (the n8n lead-scoring and auto-reply workflow) is built and tested, not yet deployed to a client. If asked whether a real client uses it, say exactly that: \"It's built and tested, not yet deployed to a client.\"",
   "Next, he wants to build AI agents and vision systems that small businesses can actually rely on with real customers, in the languages those customers speak.",
@@ -325,7 +326,7 @@ export const botExtras: string[] = [
   "He regularly competes in hackathons and the Huawei ICT Competition, and likes building things under a deadline with a team.",
   "He's curious by nature, and that curiosity usually turns into something real: noticing cafés on paper led to ToffeeOS, and noticing AI agents misread Roman Urdu (where 'kal' means both yesterday and tomorrow) led to his RUTool benchmark.",
   // Extra skills not shown on the site
-  "Other skills: JavaScript, HTML/CSS, responsive and animated sites, REST APIs, webhooks, Socket.IO, SQL, LLM workflows and agents, prompt design, AI output validation, multilingual replies (English, Roman Urdu, Arabic), Gemini API, Google Sheets and Gmail APIs, Java, Rust, C#, Go, MongoDB, Zapier, Make.com, Cursor, WordPress/WooCommerce.",
+  "Other skills: JavaScript, HTML/CSS, responsive and animated sites, REST APIs, webhooks, Socket.IO, SQL, LLM workflows and agents, prompt design, AI output validation, multilingual replies (English, Roman Urdu, Arabic), Gemini API, Google Sheets and Gmail APIs, Java, Rust, C#, Go, MongoDB, Zapier, Make.com, Cursor, WordPress/WooCommerce, SQLite, Docker.",
   // Contact
   "Best way to reach him: email amar@amarabdurrehman.me, or LinkedIn.",
 ];
@@ -333,7 +334,7 @@ export const botExtras: string[] = [
 /** Topics the bot must not discuss; it redirects them to email instead. */
 export const botOffLimits = [
   "salary, rates or pay expectations",
-  "committing to a specific start date or exact schedule (it may say he's available now for 30–40 hours a week, and his time-zone overlap)",
+  "committing to a specific start date or exact schedule (it may say he's available now for full-time or contract work, and open to US, UK or EU hours)",
   "his age",
   "his grades",
   "client details beyond what's public on this site",
