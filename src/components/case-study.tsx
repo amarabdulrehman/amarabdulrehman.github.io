@@ -170,7 +170,7 @@ export function CaseCta({ secondary }: { secondary?: ReactNode }) {
             Hiring a remote engineer? <span className="text-accent">Let’s talk.</span>
           </p>
           <p className="mt-3 text-[15px] leading-relaxed text-muted">
-            Available for remote full-stack and Python/AI roles, 30–40 hrs/week.
+            Available now for remote full-stack and Python/AI roles, full-time or contract.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">

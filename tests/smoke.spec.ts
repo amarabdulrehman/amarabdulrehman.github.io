@@ -15,10 +15,9 @@ test("home page renders the hero and every nav section", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("no stale '200+ orders' claim anywhere on the home page", async ({ page }) => {
+test("home page orders claim matches content.ts (and the CV)", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("body")).not.toContainText("200+");
-  if (!ordersPerDay.value) await expect(page.locator("body")).not.toContainText("30-day avg");
+  if (ordersPerDay.value) await expect(page.locator("body")).toContainText(`${ordersPerDay.value} orders a day`);
 });
 
 test("testimonials section only shows when there are real quotes", async ({ page }) => {
@@ -88,10 +87,12 @@ for (const path of PAGES) {
     expect(await pageText(page, path)).not.toMatch(STALE_ORDERS);
   });
 
-  test(`${path}: one time-zone claim (full European overlap, ~4 hrs US)`, async ({ page }) => {
+  test(`${path}: one availability claim (full-time or contract, US/UK/EU hours)`, async ({ page }) => {
     const text = await pageText(page, path);
     expect(text).not.toContain("4+ hrs");
     expect(text).not.toContain("US East");
+    expect(text).not.toContain("30–40");
+    expect(text).not.toContain("about 4 hours");
   });
 
   test(`${path}: never says "paying client"`, async ({ page }) => {
@@ -103,7 +104,7 @@ test('chatbot facts: no "80+", no "paying client", never "solo"', () => {
   const prompt = buildSystemPrompt();
   expect(prompt).not.toMatch(STALE_ORDERS);
   expect(prompt.toLowerCase()).not.toContain("paying client");
-  expect(prompt).toContain("~80 orders a day");
+  expect(prompt).toContain(`${ordersPerDay.value} orders a day`);
   expect(prompt).toContain("It's built and tested, not yet deployed to a client.");
   expect(prompt).toContain("Never say he built anything solo or by himself");
 });

@@ -49,7 +49,7 @@ export function Contact() {
   return (
     <section id="contact" className="section-y scroll-mt-24 border-t border-line">
       <div className="container-apple">
-        <SectionHeader id="contact" meta="Remote · 30–40 hrs/week" title="Hiring a remote engineer?" summary="Send me the role and I’ll send back the projects and code that fit it. Available for remote engineering roles at 30–40 hours a week, overlapping fully with European hours and about 4 hours with US hours." />
+        <SectionHeader id="contact" meta="Remote · full-time or contract" title="Hiring a remote engineer?" summary="Send me the role and I’ll send back the projects and code that fit it. Available now for remote roles, full-time or contract, and open to US, UK and EU hours." />
 
         <Reveal className="bezel">
           <div className="bezel-core relative isolate grid overflow-hidden md:grid-cols-[1.2fr_1fr] [&>*]:min-w-0">

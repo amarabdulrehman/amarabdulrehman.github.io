@@ -205,7 +205,7 @@ export default function ToffeeOSCaseStudy() {
               <ul className={`mt-2 grid gap-px overflow-hidden rounded-2xl border border-line bg-line ${ordersPerDay.value ? "grid-cols-2" : "sm:grid-cols-3"}`}>
                 {[
                   ...(ordersPerDay.value
-                    ? [{ value: ordersPerDay.value, label: "orders a day across both cafés (30-day avg)" }]
+                    ? [{ value: ordersPerDay.value, label: "orders a day across both cafés" }]
                     : []),
                   { value: orders.value, label: orders.label },
                   { value: payments.value, label: payments.label },
