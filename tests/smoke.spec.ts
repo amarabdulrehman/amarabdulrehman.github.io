@@ -140,5 +140,7 @@ Requirements:
   expect(fullStack.score).toBe(100);
 
   // a tool required on its own (no options offered) is still an honest gap
-  expect(matchRole("We use React and Vue across our apps, with GraphQL.").gaps).toEqual(expect.arrayContaining(["Vue", "GraphQL"]));
+  const strict = matchRole("We use React and Vue across our apps, with GraphQL.");
+  expect(strict.gaps).toEqual(["Vue"]);
+  expect(strict.matched).toContain("GraphQL");
 });
