@@ -124,4 +124,21 @@ test("Role-Fit Matcher counts unused tools and leads AI JDs with agent work", ()
   expect(backend.gaps).toEqual(expect.arrayContaining(["Ruby / Rails", "Salesforce"]));
   expect(matchRole("You'll go live with customers fast using Python.").matched).not.toContain("Go");
   expect(matchRole(PRESETS[0].jd).top[0].key).toBe("toffeeos");
+
+  // a typical full-stack JD: options offered with "or" / "such as" / "(…)" are not gaps
+  const fullStack = matchRole(`Full Stack Developer
+Requirements:
+- Strong JavaScript/TypeScript skills
+- Experience with a frontend framework such as React, Vue, or Angular
+- Backend experience with Node.js, Python, Ruby on Rails or PHP (Laravel)
+- Relational databases like PostgreSQL; REST or GraphQL APIs
+- Docker and CI/CD pipelines; Git
+- Cloud platforms (AWS, GCP or Azure)`);
+  expect(fullStack.matched).toEqual(expect.arrayContaining(["React", "Node.js", "Python", "PostgreSQL", "REST APIs", "Docker", "AWS", "Git"]));
+  expect(fullStack.gaps).toEqual([]);
+  expect(fullStack.alternatives).toEqual(expect.arrayContaining(["Vue (has React)", "Angular (has React)", "GCP / Azure (has AWS)"]));
+  expect(fullStack.score).toBe(100);
+
+  // a tool required on its own (no options offered) is still an honest gap
+  expect(matchRole("We use React and Vue across our apps, with GraphQL.").gaps).toEqual(expect.arrayContaining(["Vue", "GraphQL"]));
 });

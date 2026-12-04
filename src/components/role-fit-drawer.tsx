@@ -183,6 +183,18 @@ function RoleFit() {
                   </li>
                 ))}
               </ul>
+              {result.alternatives.length > 0 && (
+                <>
+                  <p className="eyebrow mt-4">Covered by an alternative ({result.alternatives.length})</p>
+                  <ul className="mt-2 flex flex-wrap gap-1.5">
+                    {result.alternatives.map((m) => (
+                      <li key={m} className="rounded-full px-2.5 py-1 font-mono text-[12px] text-muted shadow-[inset_0_0_0_1px_var(--line)]">
+                        {m}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
               {result.gaps.length > 0 && (
                 <>
                   <p className="eyebrow mt-4">Not yet ({result.gaps.length})</p>
