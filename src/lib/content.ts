@@ -264,6 +264,7 @@ export const websites: Website[] = [
     accent: "#1d1d1f",
     status: "production",
   },
+  { name: "Amna Mir", kind: "Artist · Islamabad", summary: "A walk-through gallery of original paintings and hand-painted gifts, with WhatsApp ordering.", url: "https://amnawebart.vercel.app/", image: "/work/amna.webp", accent: "#c8833a", status: "prototype" },
   { name: "Blanco Bake Shop", kind: "Bakery & café · Wah Cantt", summary: "Menu, custom cake requests and FoodPanda ordering.", url: "https://blancoo.vercel.app/", image: "/work/blanco.webp", accent: "#b0855b", status: "prototype" },
   { name: "Brula by Janan", kind: "Boutique coffee · Bahawalpur", summary: "An editorial menu and a feel for the space.", url: "https://brula.vercel.app/", image: "/work/brula.webp", accent: "#6b4a35", status: "prototype" },
   { name: "Al-Kousar Properties", kind: "Real estate · DHA Bahawalpur", summary: "180+ listings, services and lead forms.", url: "https://alkousarproperties.vercel.app/", image: "/work/alkousar.webp", accent: "#0b5d3b", status: "prototype" },
