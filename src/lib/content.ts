@@ -327,7 +327,7 @@ export const botExtras: string[] = [
   "He regularly competes in hackathons and the Huawei ICT Competition, and likes building things under a deadline with a team.",
   "He's curious by nature, and that curiosity usually turns into something real: noticing cafés on paper led to ToffeeOS, and noticing AI agents misread Roman Urdu (where 'kal' means both yesterday and tomorrow) led to his RUTool benchmark.",
   // Extra skills not shown on the site
-  "Other skills: JavaScript, HTML/CSS, responsive and animated sites, REST APIs, webhooks, Socket.IO, SQL, LLM workflows and agents, prompt design, AI output validation, multilingual replies (English, Roman Urdu, Arabic), Gemini API, Google Sheets and Gmail APIs, Java, Rust, C#, Go, MongoDB, Zapier, Make.com, Cursor, WordPress/WooCommerce, SQLite, Docker, GraphQL.",
+  "Other skills: JavaScript, HTML/CSS, responsive and animated sites, REST APIs, webhooks, Socket.IO, SQL, LLM workflows and agents, prompt design, AI output validation, multilingual replies (English, Roman Urdu, Arabic), Gemini API, Google Sheets and Gmail APIs, Java, Rust, C#, Go, MongoDB, Zapier, Make.com, Cursor, WordPress/WooCommerce, SQLite, Docker, GraphQL, Django, Redis.",
   // Contact
   "Best way to reach him: email amar@amarabdurrehman.me, or LinkedIn.",
 ];
