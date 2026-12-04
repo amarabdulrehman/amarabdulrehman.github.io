@@ -12,7 +12,7 @@ import { TestFitButton } from "./test-fit-button";
 const PROOFS = [
   {
     name: "ToffeeOS",
-    line: "Multi-tenant, offline-first café POS: 2 cafés live, ~5,000 real orders, 561 tests gate every release.",
+    line: "Multi-tenant café POS used at SPILL and Loom, two cafés in Bahawalpur: ~5,000 real orders, 561 tests gate every release.",
     href: "/work/toffeeos",
     cta: "Case study",
     internal: true,

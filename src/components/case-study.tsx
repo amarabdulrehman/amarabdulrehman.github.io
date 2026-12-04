@@ -7,7 +7,7 @@ import { ThemeToggle } from "./nav";
 
 /** Shared pieces of every /work/* case study, so they read as one series. */
 
-export function CaseHeader({ back = "/#toffeeos" }: { back?: string }) {
+export function CaseHeader({ back = "/#toffeeos", label = "Case study" }: { back?: string; label?: string }) {
   return (
     <header id="top" className="sticky top-0 z-50 border-b border-line bg-glass backdrop-blur-2xl backdrop-saturate-[1.8]">
       <div className="container-apple flex h-14 items-center justify-between">
@@ -15,7 +15,7 @@ export function CaseHeader({ back = "/#toffeeos" }: { back?: string }) {
           <ArrowLeft className="size-4" /> Back to portfolio
         </Link>
         <div className="flex items-center gap-2">
-          <span className="hidden font-mono text-[11px] uppercase tracking-[0.1em] text-muted sm:inline">Case study</span>
+          <span className="hidden font-mono text-[11px] uppercase tracking-[0.1em] text-muted sm:inline">{label}</span>
           <ThemeToggle />
         </div>
       </div>
@@ -125,10 +125,10 @@ export function Block({ block }: { block: CaseBlock }) {
       return (
         <ol className="mt-2 overflow-hidden rounded-2xl border border-line">
           {block.steps.map(([k, v], i) => (
-            <li key={k} className="grid grid-cols-[2.25rem_7.5rem_1fr] items-baseline gap-3 border-b border-line px-5 py-3.5 last:border-b-0">
+            <li key={k} className="grid grid-cols-[2.25rem_1fr] items-baseline gap-x-3 gap-y-1 sm:grid-cols-[2.25rem_7.5rem_1fr] sm:gap-y-3 border-b border-line px-5 py-3.5 last:border-b-0">
               <span className="font-mono text-[12px] text-accent-text">{String(i + 1).padStart(2, "0")}</span>
               <span className="font-mono text-[12px] uppercase tracking-[0.08em]">{k}</span>
-              <span className="text-[15px] text-fg">{v}</span>
+              <span className="col-start-2 text-[15px] text-fg sm:col-start-auto">{v}</span>
             </li>
           ))}
         </ol>

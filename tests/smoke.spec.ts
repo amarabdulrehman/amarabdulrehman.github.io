@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { caseStudies } from "../src/lib/case-studies";
 import { ordersPerDay, testimonials } from "../src/lib/content";
 import { buildSystemPrompt } from "../src/lib/knowledge";
+import { offerPath, offers } from "../src/lib/offers";
 import { matchRole, PRESETS } from "../src/lib/match";
 
 test("home page renders the hero and every nav section", async ({ page }) => {
@@ -15,9 +16,45 @@ test("home page renders the hero and every nav section", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("home page orders claim matches content.ts (and the CV)", async ({ page }) => {
+test("no static orders-per-day figure: per-day numbers only come live from the pulse API", async ({ page }) => {
+  expect(ordersPerDay.value).toBeNull();
   await page.goto("/");
-  if (ordersPerDay.value) await expect(page.locator("body")).toContainText(`${ordersPerDay.value} orders a day`);
+  await expect(page.locator("body")).not.toContainText("orders a day");
+});
+
+for (const o of offers) {
+  test(`offer page ${offerPath(o.slug)} renders, links its proof and pre-fills Ask Amar`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(offerPath(o.slug));
+    await expect(page.locator("h1")).toContainText(o.title.split("|")[0].trim());
+    for (const id of ["build", "proof", "how"]) await expect(page.locator(`section#${id}`)).toHaveCount(1);
+    // proof links to the full case study (or the live site / client sites)
+    for (const l of o.proof.links) await expect(page.locator(`section#proof a[href="${l.href}"]`)).toHaveCount(1);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", o.description);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", new RegExp(`/hire/${o.slug}/opengraph-image`));
+
+    // Krimsols voice and no commercial promises
+    const main = await page.locator("main").innerText();
+    expect(main).not.toMatch(/\bteam\b/i);
+    expect(main).not.toMatch(/\b(price|pricing|rates?|per hour|hourly|start date|available from)\b|\$\d|PKR|\bRs\.?\s?\d/i);
+
+    // "Ask Amar about this" opens the drawer with the offer's question typed in
+    await page.getByRole("button", { name: "Ask Amar about this" }).first().click();
+    await expect(page.locator("#ask-input")).toHaveValue(o.ask);
+    expect(errors).toEqual([]);
+  });
+
+  test(`offer share image ${offerPath(o.slug)}/opengraph-image`, async ({ request }) => {
+    const res = await request.get(`${offerPath(o.slug)}/opengraph-image`);
+    expect(res.ok()).toBeTruthy();
+    expect(res.headers()["content-type"]).toContain("image/png");
+  });
+}
+
+test("offers are in the sitemap", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  for (const o of offers) expect(xml).toContain(offerPath(o.slug));
 });
 
 test("testimonials section only shows when there are real quotes", async ({ page }) => {
@@ -71,7 +108,7 @@ test("lead endpoint rejects junk without sending anything", async ({ request }) 
 });
 
 // Every page a visitor can land on, including the 15-second recruiter view.
-const PAGES = ["/", "/?view=15s", "/work/toffeeos", ...caseStudies.map((c) => `/work/${c.slug}`)];
+const PAGES = ["/", "/?view=15s", "/work/toffeeos", ...caseStudies.map((c) => `/work/${c.slug}`), ...offers.map((o) => offerPath(o.slug))];
 
 async function pageText(page: import("@playwright/test").Page, path: string) {
   await page.goto(path);
@@ -98,13 +135,22 @@ for (const path of PAGES) {
   test(`${path}: never says "paying client"`, async ({ page }) => {
     expect((await pageText(page, path)).toLowerCase()).not.toContain("paying client");
   });
+
+  test(`${path}: no offline or "two cafés run on it every day" claims`, async ({ page }) => {
+    const text = await pageText(page, path);
+    expect(text).not.toMatch(/offline-first|works offline|while offline|keeps selling|internet drops|cut internet/i);
+    expect(text).not.toMatch(/two caf[ée]s run|2 caf[ée]s live|live caf[ée]s|every day/i);
+    expect(text).not.toContain("orders a day");
+  });
 }
 
 test('chatbot facts: no "80+", no "paying client", never "solo"', () => {
   const prompt = buildSystemPrompt();
   expect(prompt).not.toMatch(STALE_ORDERS);
   expect(prompt.toLowerCase()).not.toContain("paying client");
-  expect(prompt).toContain(`${ordersPerDay.value} orders a day`);
+  expect(prompt).not.toContain("orders a day");
+  expect(prompt).not.toMatch(/offline-first|works offline|while offline/i);
+  for (const o of offers) expect(prompt).toContain(`https://amarabdurrehman.me${offerPath(o.slug)}`);
   expect(prompt).toContain("It's built and tested, not yet deployed to a client.");
   expect(prompt).toContain("Never say he built anything solo or by himself");
 });

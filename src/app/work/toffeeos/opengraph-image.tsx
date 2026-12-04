@@ -7,7 +7,7 @@ export const alt = "ToffeeOS case study by Amar Abdur Rehman";
 export default function Image() {
   return caseStudyOg({
     name: "ToffeeOS",
-    title: "Restaurant software two cafés run on every day.",
+    title: "Restaurant software used at SPILL and Loom.",
     tag: "Live in production · 561 tests",
   });
 }

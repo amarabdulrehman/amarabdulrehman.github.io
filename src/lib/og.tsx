@@ -3,7 +3,20 @@ import { ImageResponse } from "next/og";
 /** 1200×630 share card in the site's identity: grid lines, one indigo accent, mono labels. */
 export const OG_SIZE = { width: 1200, height: 630 };
 
-export function caseStudyOg({ name, title, tag }: { name: string; title: string; tag: string }) {
+export function caseStudyOg({
+  name,
+  title,
+  tag,
+  label = "Case study",
+  byline = "Amar Abdur Rehman · amarabdurrehman.me",
+}: {
+  name: string;
+  title: string;
+  tag: string;
+  /** the accent word in the top line, e.g. "Case study" or "Work with Krimsols" */
+  label?: string;
+  byline?: string;
+}) {
   return new ImageResponse(
     (
       <div
@@ -23,13 +36,13 @@ export function caseStudyOg({ name, title, tag }: { name: string; title: string;
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 24, letterSpacing: 3, textTransform: "uppercase", color: "#a1a1aa" }}>
-          <span style={{ color: "#8b8bfa" }}>Case study</span>
+          <span style={{ color: "#8b8bfa" }}>{label}</span>
           <span>·</span>
           <span>{name}</span>
         </div>
         <div style={{ display: "flex", fontSize: 68, fontWeight: 700, lineHeight: 1.08, letterSpacing: -2, maxWidth: 1000 }}>{title}</div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 26, color: "#a1a1aa" }}>
-          <span>Amar Abdur Rehman · amarabdurrehman.me</span>
+          <span>{byline}</span>
           <span style={{ display: "flex", padding: "10px 20px", borderRadius: 999, background: "#5b5bf7", color: "#fff", fontSize: 22 }}>{tag}</span>
         </div>
       </div>

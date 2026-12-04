@@ -1,7 +1,7 @@
 "use client";
 
 import { useReducedMotion } from "motion/react";
-import { Database, FileSearch, HardDrive, Monitor, Plus, Server, TimerOff, Wifi, WifiOff } from "lucide-react";
+import { Database, FileSearch, HardDrive, Monitor, Plus, Server, TimerOff } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { STATIC_PULSE, type Pulse } from "@/lib/pulse";
 import { cn } from "@/lib/utils";
@@ -103,7 +103,7 @@ function createQueue() {
  * "Break My System" architecture lab
  * ================================================================================== */
 
-type LinkState = "idle" | "active" | "offline" | "timeout";
+type LinkState = "idle" | "active" | "timeout";
 type Tone = "ok" | "warn" | "bad" | "info";
 type LogLine = { n: number; text: string; tone: Tone };
 
@@ -119,7 +119,6 @@ function Connector({ state }: { state: LinkState }) {
           "h-6 w-0 border-l-2 transition-colors duration-200 ease-out lg:h-0 lg:w-full lg:border-l-0 lg:border-t-2",
           state === "idle" && "border-line",
           state === "active" && "border-accent",
-          state === "offline" && "border-dashed border-amber-500",
           state === "timeout" && "border-dashed border-red-500",
         )}
       />
@@ -160,7 +159,6 @@ export function ChaosLab({ aside }: { aside?: ReactNode }) {
   const queue = useRef<ReturnType<typeof createQueue> | null>(null);
   const root = useRef<HTMLDivElement>(null);
 
-  const [online, setOnline] = useState(true);
   const [armed, setArmed] = useState(false);
   const [queued, setQueued] = useState(0);
   const [synced, setSynced] = useState(0);
@@ -168,7 +166,6 @@ export function ChaosLab({ aside }: { aside?: ReactNode }) {
   const [dbState, setDbState] = useState<"ok" | "bad" | "busy">("ok");
   const [log, setLog] = useState<LogLine[]>([]);
 
-  const onlineRef = useRef(true);
   const armedRef = useRef(false);
   const busy = useRef(false);
   const nextId = useRef(1041);
@@ -184,12 +181,12 @@ export function ChaosLab({ aside }: { aside?: ReactNode }) {
   }, []);
 
   const flush = useCallback(async () => {
-    if (busy.current || !onlineRef.current || !queue.current) return;
+    if (busy.current || !queue.current) return;
     busy.current = true;
     try {
       for (;;) {
         const [o] = await queue.current.all();
-        if (!o || !onlineRef.current) break;
+        if (!o) break;
         setLinks(["idle", "active", "idle"]);
         await sleep(350);
         setLinks(["idle", "idle", "active"]);
@@ -220,7 +217,7 @@ export function ChaosLab({ aside }: { aside?: ReactNode }) {
       }
     } finally {
       busy.current = false;
-      setLinks(["idle", onlineRef.current ? "idle" : "offline", "idle"]);
+      setLinks(["idle", "idle", "idle"]);
     }
   }, [refreshCount, say]);
 
@@ -234,7 +231,7 @@ export function ChaosLab({ aside }: { aside?: ReactNode }) {
     await queue.current.put(o);
     setLinks((l) => ["active", l[1], l[2]]);
     setTimeout(() => setLinks((l) => ["idle", l[1], l[2]]), 350);
-    say(`POS #${o.id} → IndexedDB (${pkr(o.total)} · ${o.method})`, onlineRef.current ? "info" : "warn");
+    say(`POS #${o.id} → IndexedDB (${pkr(o.total)} · ${o.method})`);
     await refreshCount();
     void flush();
   }, [flush, refreshCount, say]);
@@ -252,7 +249,7 @@ export function ChaosLab({ aside }: { aside?: ReactNode }) {
     let timer: ReturnType<typeof setInterval> | null = null;
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !timer) timer = setInterval(() => {
-        // keep the offline backlog readable
+        // keep the log readable
         if (document.visibilityState === "visible" && queuedRef.current < 8) void ringUp();
       }, 2600);
       if (!e.isIntersecting && timer) {
@@ -267,41 +264,27 @@ export function ChaosLab({ aside }: { aside?: ReactNode }) {
     };
   }, [reduce, ringUp]);
 
-  const toggleNet = () => {
-    const next = !onlineRef.current;
-    onlineRef.current = next;
-    setOnline(next);
-    if (!next) {
-      setLinks(["idle", "offline", "idle"]);
-      say("⚠ Internet cut. POS keeps selling; orders queue locally.", "warn");
-    } else {
-      setLinks(["idle", "idle", "idle"]);
-      say(`Network restored → replaying ${queued} queued order${queued === 1 ? "" : "s"} in sequence`, "info");
-      void flush();
-    }
-  };
-
   const armTimeout = () => {
     armedRef.current = true;
     setArmed(true);
-    say(onlineRef.current ? "DB timeout armed: next sync will stall" : "DB timeout armed: fires when the network is back", "warn");
-    if (onlineRef.current && queued === 0) void ringUp();
+    say("DB timeout armed: next sync will stall", "warn");
+    if (queued === 0) void ringUp();
   };
 
   return (
     <div ref={root} className="grid grid-cols-1 gap-5 [&>*]:min-w-0">
       {/* diagram */}
       <div className="flex flex-col items-stretch lg:flex-row lg:items-center">
-        <Node icon={<Monitor className="size-4" />} name="POS Client" sub={online ? "taking orders" : "offline · selling"} state={online ? "ok" : "warn"} />
+        <Node icon={<Monitor className="size-4" />} name="POS Client" sub="taking orders" state="ok" />
         <Connector state={links[0]} />
         <Node
           icon={<HardDrive className="size-4" />}
           name="IndexedDB Queue"
           sub={`${queued} queued`}
-          state={queued > 0 && !online ? "warn" : queued > 0 ? "busy" : "ok"}
+          state={queued > 0 ? "busy" : "ok"}
         />
         <Connector state={links[1]} />
-        <Node icon={<Server className="size-4" />} name="Next.js API" sub={online ? "reachable" : "unreachable"} state={online ? "ok" : "warn"} />
+        <Node icon={<Server className="size-4" />} name="Next.js API" sub="reachable" state="ok" />
         <Connector state={links[2]} />
         <Node
           icon={<Database className="size-4" />}
@@ -315,18 +298,6 @@ export function ChaosLab({ aside }: { aside?: ReactNode }) {
       <div className="grid grid-cols-1 content-start gap-4 [&>*]:min-w-0">
       {/* fault injection */}
       <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={toggleNet}
-          aria-pressed={!online}
-          className={cn(
-            "inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-medium transition-colors duration-150 ease-out",
-            online ? "bg-fg/[0.07] text-fg shadow-[inset_0_0_0_1px_var(--line)] hover:bg-fg/[0.1]" : "bg-amber-500 text-black hover:bg-amber-400",
-          )}
-        >
-          {online ? <WifiOff className="size-4" /> : <Wifi className="size-4" />}
-          {online ? "Cut Internet" : "Restore"}
-        </button>
         <button
           type="button"
           onClick={armTimeout}
@@ -363,7 +334,7 @@ export function ChaosLab({ aside }: { aside?: ReactNode }) {
         ))}
       </ol>
       <p className="text-[13px] leading-relaxed text-muted">
-        The timeout replay mirrors a real Prisma transaction timeout that the 333 Playwright + 228 Vitest suite caught before release.{" "}
+        A simulation in your browser, not production telemetry. The timeout replay mirrors a real Prisma transaction timeout that the 333 Playwright + 228 Vitest suite caught before release.{" "}
         <button type="button" onClick={() => setStoryOpen(true)} className="inline-flex items-center gap-1 font-mono text-[12px] text-link hover:underline">
           <FileSearch className="size-3.5" /> inspect prisma-timeout
         </button>

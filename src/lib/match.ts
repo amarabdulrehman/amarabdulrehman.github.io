@@ -50,7 +50,6 @@ const KNOWN: Term[] = [
   t("Google Sheets / Gmail APIs", "google sheets", "gmail(?: api)?", "google workspace"),
   t("Flutter", "flutter", "dart"),
   t("Realtime", "real[- ]?time", "websockets?", "socket\\.io"),
-  t("Offline-first", "offline", "pwa", "sync"),
   t("Multi-tenant SaaS", "multi[- ]?tenant", "saas", "b2b"),
   t("Vercel", "vercel"),
   t("AWS", "aws", "ec2"),
@@ -123,9 +122,9 @@ type ProjectProfile = { key: ProjectKey; terms: string[]; proof: string; why: (h
 const PROJECTS: ProjectProfile[] = [
   {
     key: "toffeeos",
-    terms: ["TypeScript", "JavaScript", "Next.js", "React", "Node.js", "PostgreSQL", "Supabase", "Prisma", "Playwright", "Vitest", "Testing & CI", "Realtime", "Offline-first", "Multi-tenant SaaS", "Vercel", "REST APIs", "Product ownership", "Git"],
-    proof: "ToffeeOS: multi-tenant, offline-first POS running 2 cafés (~5,000 real orders so far), gated by 561 automated tests",
-    why: (h) => `Production proof for ${h.slice(0, 4).join(", ")}: I built and maintain it; live at SPILL and Loom, 333 Playwright + 228 Vitest tests before every release.`,
+    terms: ["TypeScript", "JavaScript", "Next.js", "React", "Node.js", "PostgreSQL", "Supabase", "Prisma", "Playwright", "Vitest", "Testing & CI", "Realtime", "Multi-tenant SaaS", "Vercel", "REST APIs", "Product ownership", "Git"],
+    proof: "ToffeeOS: multi-tenant café POS used at SPILL and Loom, two cafés in Bahawalpur (~5,000 real orders so far), gated by 561 automated tests",
+    why: (h) => `Production proof for ${h.slice(0, 4).join(", ")}: I built and maintain it; used at SPILL and Loom, with 333 Playwright + 228 Vitest tests before every release.`,
     link: "/work/toffeeos",
   },
   {
@@ -252,7 +251,7 @@ export function matchRole(jd: string, role = "this role"): MatchResult {
 export const PRESETS: { label: string; jd: string }[] = [
   {
     label: "Full-Stack Next.js Engineer",
-    jd: "We're hiring a Full-Stack Engineer (remote) to build our multi-tenant SaaS. Stack: Next.js App Router, React, TypeScript, Node.js, PostgreSQL with Prisma, Supabase auth and realtime, Tailwind CSS, deployed on Vercel. You'll own features end to end, write Playwright end-to-end and Vitest unit tests, and keep CI green. Bonus: offline-first or PWA experience, Docker.",
+    jd: "We're hiring a Full-Stack Engineer (remote) to build our multi-tenant SaaS. Stack: Next.js App Router, React, TypeScript, Node.js, PostgreSQL with Prisma, Supabase auth and realtime, Tailwind CSS, deployed on Vercel. You'll own features end to end, write Playwright end-to-end and Vitest unit tests, and keep CI green. Bonus: Docker.",
   },
   {
     label: "Python / AI Engineer",

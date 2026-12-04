@@ -8,7 +8,7 @@ const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "sw
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
 
 const description =
-  "Full-stack & Python engineer in Islamabad. Built ToffeeOS, restaurant software two cafés run on daily, and shipped software for 20+ clients. Available for remote roles.";
+  "Full-stack & Python engineer in Islamabad. Built ToffeeOS, restaurant software used at SPILL and Loom, two cafés in Bahawalpur (~5,000 real orders), and shipped software for 20+ clients. Available for remote roles.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
