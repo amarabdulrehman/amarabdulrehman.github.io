@@ -23,16 +23,17 @@ const KNOWN: Term[] = [
   t("Tailwind CSS", "tailwind"),
   t("FastAPI", "fastapi"),
   t("Flask", "flask"),
-  t("REST APIs", "rest(?:ful)?(?: apis?)?", "apis?"),
+  t("REST APIs", "rest(?:ful)?(?: apis?)?", "apis?", "webhooks?"),
   t("PostgreSQL", "postgres(?:ql)?", "\\bsql\\b"),
   t("Supabase", "supabase"),
+  t("SQLite", "sqlite"),
   t("Prisma", "prisma", "\\borm\\b"),
   t("Playwright", "playwright", "e2e", "end[- ]to[- ]end"),
   t("Vitest", "vitest", "jest", "unit tests?"),
   t("pytest", "pytest"),
   t("Testing & CI", "ci/cd", "\\bci\\b", "test automation", "automated tests?", "tdd"),
   t("PyTorch", "pytorch", "torch"),
-  t("OpenCV", "opencv", "computer vision", "ocr"),
+  t("OpenCV", "opencv", "computer vision", "ocr", "yolo"),
   t("NLP", "nlp", "natural language", "tf-?idf", "text classification", "ranking"),
   t("LLMs & agents", "llms?", "gpt", "gemini", "openai", "anthropic", "claude", "ai agents?", "agents?", "agentic", "rag", "prompt", "chatbots?", "conversational ai"),
   t("Machine learning", "machine learning", "\\bml\\b", "scikit", "sklearn"),
@@ -50,9 +51,12 @@ const KNOWN: Term[] = [
   t("Multi-tenant SaaS", "multi[- ]?tenant", "saas", "b2b"),
   t("Vercel", "vercel"),
   t("AWS", "aws", "ec2"),
+  t("Docker", "docker", "containers?", "containeri[sz](?:ed|ation)"),
   t("Git", "git(?:hub)?"),
   t("MQTT & IoT", "mqtt", "iot"),
   t("C++", "c\\+\\+"),
+  t("Java", "java"),
+  t("Rust", "rust"),
   t("Product ownership", "founding", "0 ?(?:to|->|→) ?1", "zero to one", "ownership", "end[- ]to[- ]end ownership", "ship(?:ped|ping)? (?:to )?production", "startup"),
 ];
 
@@ -67,7 +71,6 @@ const GAPS: Term[] = [
   t("PHP / Laravel", "php", "laravel"),
   t("LangChain", "langchain", "langgraph"),
   t("Svelte", "svelte(?:kit)?"),
-  t("Docker", "docker", "containers?"),
   t("Kubernetes", "kubernetes", "k8s"),
   t("GraphQL", "graphql"),
   t("Django", "django"),
@@ -78,6 +81,42 @@ const GAPS: Term[] = [
   t("Angular", "angular"),
   t("GCP / Azure", "gcp", "google cloud", "azure"),
 ];
+
+/**
+ * Tools that do the same job. When a JD offers them as options ("React, Vue or Angular",
+ * "AWS, GCP or Azure"), knowing one is enough, so the others aren't counted as gaps.
+ */
+const SAME_JOB: string[][] = [
+  ["React", "Next.js", "Vue", "Angular", "Svelte"],
+  ["Python", "Node.js", "Go", "Java", "FastAPI", "Flask", "Ruby / Rails", "PHP / Laravel", "Django"],
+  ["AWS", "Vercel", "GCP / Azure"],
+  ["REST APIs", "GraphQL"],
+  ["PostgreSQL", "Supabase", "MongoDB", "SQLite"],
+];
+
+/** Wording that offers a list as options rather than all-required. */
+const OPTIONS = /\bor\b|\/|such as|e\.?g\b|\blike\b|one of|any of|similar|equivalent|\betc\b|\(/i;
+
+/** Sentence-ish chunks; abbreviations are folded first so "e.g." doesn't split a list. */
+const clauses = (text: string) =>
+  text
+    .replace(/\be\.g\./g, "eg").replace(/\bi\.e\./g, "ie").replace(/\betc\./g, "etc")
+    .split(/[.;!?](?=\s)|\n|•/)
+    .map((c) => ` ${c} `);
+
+const TERM = new Map([...KNOWN, ...GAPS].map((x) => [x.label, x]));
+
+/** A gap the JD lists as an option next to something Amar already has. */
+function coveredBy(gap: string, matched: string[], parts: string[]): string | null {
+  const family = SAME_JOB.find((f) => f.includes(gap));
+  if (!family) return null;
+  for (const part of parts) {
+    if (!TERM.get(gap)!.re.test(part) || !OPTIONS.test(part)) continue;
+    const have = family.find((x) => matched.includes(x) && TERM.get(x)?.re.test(part));
+    if (have) return have;
+  }
+  return null;
+}
 
 type ProjectProfile = { key: ProjectKey; terms: string[]; proof: string; why: (hits: string[]) => string; link: string };
 
@@ -136,6 +175,8 @@ const PROJECTS: ProjectProfile[] = [
 export type MatchResult = {
   matched: string[];
   gaps: string[];
+  /** Options the JD offers that Amar covers with a same-job tool, e.g. "Vue (has React)". Not counted. */
+  alternatives: string[];
   /** 0–100: share of the JD's recognised requirements Amar covers. */
   score: number;
   top: { key: ProjectKey; title: string; why: string; link: string; hits: string[] }[];
@@ -152,8 +193,15 @@ const find = (terms: Term[], text: string) => terms.filter((x) => x.re.test(text
 export function matchRole(jd: string, role = "this role"): MatchResult {
   const text = ` ${jd.toLowerCase()} `;
   const matched = find(KNOWN, text);
-  const gaps = find(GAPS, text);
   if (!matched.includes("Go") && GO_LANG.test(jd)) matched.push("Go");
+  const parts = clauses(text);
+  const gaps: string[] = [];
+  const alternatives: string[] = [];
+  for (const g of find(GAPS, text)) {
+    const have = coveredBy(g, matched, parts);
+    if (have) alternatives.push(`${g} (has ${have})`);
+    else gaps.push(g);
+  }
   const recognised = matched.length + gaps.length;
   const score = recognised === 0 ? 0 : Math.round((matched.length / recognised) * 100);
 
@@ -198,7 +246,7 @@ export function matchRole(jd: string, role = "this role"): MatchResult {
     `${profile.email} · ${profile.site}`,
   ].join("\n");
 
-  return { matched, gaps, score, top, pitch };
+  return { matched, gaps, alternatives, score, top, pitch };
 }
 
 export const PRESETS: { label: string; jd: string }[] = [
