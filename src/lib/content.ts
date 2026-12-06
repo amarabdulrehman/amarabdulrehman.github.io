@@ -123,6 +123,18 @@ export const lately: {
   caseStudy?: string;
 }[] = [
   {
+    kicker: "Take-home · Dec 2026",
+    title: "Weather-Aware Truck Routing",
+    body: "Plans a truck trip, compares 3 truck routes and recommends the safest one, using the weather forecast for the hour the truck actually reaches each point, plus the load weight. Risk-coloured map with a 0–48h weather heatmap that animates at 60 fps; 178 backend tests at 99% coverage. A take-home for a Full Stack Developer role, about 12 hours of work.",
+    tech: "Django · React · TypeScript · TomTom · Open-Meteo · Docker",
+    caseStudy: "/work/weather-aware-truck-routing",
+    links: [
+      { label: "Live app", href: "https://weather-aware-truck-routing-utri.onrender.com" },
+      { label: "Video", href: "https://www.loom.com/share/d5bcd33aaeb740d588c439042aa6021e" },
+      { label: "Code", href: "https://github.com/amarabdulrehman/weather-aware-truck-routing" },
+    ],
+  },
+  {
     kicker: "Hackathon · Nov 2026",
     badge: "1st Runner-Up",
     title: "Meow Meow AI Front Desk",
@@ -282,13 +294,13 @@ export const experience = [
 export const stack = [
   { group: "Languages", items: ["Python", "TypeScript", "C++"] },
   { group: "Web", items: ["Next.js", "React", "Node.js", "Tailwind CSS"] },
-  { group: "APIs", items: ["FastAPI", "Flask"] },
+  { group: "APIs", items: ["FastAPI", "Django", "Flask"] },
   { group: "Data", items: ["PostgreSQL", "Supabase", "Prisma"] },
   { group: "AI & Automation", items: ["n8n", "Gemini API", "Google Sheets / Gmail APIs", "Claude Code"] },
   { group: "Testing", items: ["Playwright", "Vitest", "pytest"] },
   { group: "ML & Vision", items: ["PyTorch", "OpenCV"] },
   { group: "Mobile", items: ["Flutter"] },
-  { group: "Ship", items: ["Git", "Vercel", "AWS EC2"] },
+  { group: "Ship", items: ["Git", "Docker", "Vercel", "AWS EC2"] },
 ];
 
 /**
@@ -352,7 +364,7 @@ export const suggestedQuestions = [
  * Which tools each featured project actually uses (labels match `stack` items).
  * Drives the Stack filter and the Role-Fit Matcher, so keep it truthful.
  */
-export type ProjectKey = "toffeeos" | "recruitai" | "leaddesk" | "meowmeow" | "autotwin" | "dentalos" | "echallan";
+export type ProjectKey = "toffeeos" | "recruitai" | "leaddesk" | "meowmeow" | "truckrouting" | "autotwin" | "dentalos" | "echallan";
 
 export const projectTech: Record<ProjectKey, { title: string; anchor: string; tech: string[] }> = {
   toffeeos: {
@@ -363,6 +375,11 @@ export const projectTech: Record<ProjectKey, { title: string; anchor: string; te
   recruitai: { title: "RecruitAI", anchor: "work", tech: ["Python", "Flask", "Git", "Vercel"] },
   leaddesk: { title: "Lead Desk", anchor: "hackathons", tech: ["n8n", "Gemini API", "Google Sheets / Gmail APIs"] },
   meowmeow: { title: "Meow Meow AI Front Desk", anchor: "hackathons", tech: ["n8n", "Gemini API", "Google Sheets / Gmail APIs"] },
+  truckrouting: {
+    title: "Weather-Aware Truck Routing",
+    anchor: "hackathons",
+    tech: ["Python", "Django", "TypeScript", "React", "Tailwind CSS", "pytest", "Vitest", "Docker", "Git"],
+  },
   autotwin: { title: "AutoTwin", anchor: "work", tech: ["Python", "FastAPI", "Flutter", "Git"] },
   dentalos: { title: "DentalOS", anchor: "work", tech: ["TypeScript", "Next.js", "React", "PostgreSQL", "Supabase", "Git"] },
   echallan: { title: "Automated E-Challan", anchor: "work", tech: ["Python", "OpenCV", "Git"] },

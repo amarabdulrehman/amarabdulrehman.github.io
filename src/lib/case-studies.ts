@@ -37,9 +37,117 @@ export type CaseStudy = {
   links: Link[];
   /** shown under the title on share cards */
   ogTag: string;
+  /** optional screenshot under the links, framed like the ToffeeOS page */
+  image?: { src: string; alt: string; width: number; height: number };
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: "weather-aware-truck-routing",
+    name: "Weather-Aware Truck Routing",
+    kicker: "Full-stack · Take-home",
+    title: "The safest truck route |for the weather it will actually meet.",
+    lede: "It plans a truck trip, compares 3 truck routes and recommends the safest one, using the weather forecast for the hour the truck actually reaches each point, plus the load weight. I built it as a take-home assessment for a Full Stack Developer role, in about 12 hours.",
+    description:
+      "How Amar Abdur Rehman built a weather-aware truck router: 3 TomTom truck routes, the forecast for the hour the truck reaches each checkpoint, load-weight risk rules and a ranked recommendation. Django + React, 178 backend tests at 99% coverage.",
+    facts: [
+      ["Context", "Take-home, Dec 2026, ~12 hours"],
+      ["Built with", "Django · React · TomTom · Open-Meteo"],
+      ["Tested", "178 backend tests, 99% coverage"],
+      ["Status", "Live app"],
+    ],
+    ogTag: "Take-home · Django + React · Live app",
+    image: {
+      src: "/work/weather-aware-truck-routing.webp",
+      alt: "Buffalo to Cleveland with a 42,000 lb load: three truck routes on the map, lettered truck markers at the selected hour, the weather heatmap slider, and the recommended route with its one-sentence reason",
+      width: 1456,
+      height: 827,
+    },
+    chapters: [
+      {
+        id: "problem",
+        label: "The problem",
+        title: "The forecast that matters is the one at arrival.",
+        paragraphs: [
+          "A truck on a long trip doesn’t drive through the weather at departure. It meets each stretch of road hours later, and a heavy load changes how much wind it can take.",
+          "So the app checks **the forecast for the hour the truck actually reaches each point**, adds the load weight, compares 3 truck routes and recommends the safest one, with the reason in one sentence.",
+        ],
+      },
+      {
+        id: "pipeline",
+        label: "How it works",
+        title: "Three routes, a checkpoint every N miles.",
+        paragraphs: [
+          "You enter origin and destination (with autocomplete), departure time and load in lb or kg, and pick a checkpoint every 10, 25 or 50 miles.",
+        ],
+        block: {
+          kind: "pipeline",
+          steps: [
+            ["Routes", "3 distinct TomTom truck routes; extra ones through offset via-points if TomTom returns fewer"],
+            ["Checkpoints", "One every N miles, timed with TomTom’s per-point travel times"],
+            ["Weather", "Open-Meteo forecast for the hour the truck gets there"],
+            ["Risk", "Low → Moderate → High → Severe → No Travel, from wind, rain, snow and load"],
+            ["Ranking", "Safest route first, explained in one sentence"],
+          ],
+        },
+        after: [
+          "The backend is Python 3.12 and Django 5 with async views and Django REST Framework, calling the APIs with httpx. The frontend is React 18, TypeScript, Vite, Tailwind CSS and TanStack Query.",
+        ],
+      },
+      {
+        id: "risk",
+        label: "Risk & ranking",
+        title: "Every level comes with its reason.",
+        paragraphs: [
+          "Each checkpoint is classified from wind, rain and snow, and **the load weight counts**: a heavy truck in high wind gets escalated. Every checkpoint carries the explanation, like “Rain 1.43 in/hr → No Travel”.",
+          "Routes are compared key by key, and the first difference decides:",
+        ],
+        block: {
+          kind: "pipeline",
+          steps: [
+            ["No Travel", "Fewest No Travel miles"],
+            ["Severe", "Fewest Severe miles"],
+            ["High", "Fewest High miles"],
+            ["Average", "Lowest average risk"],
+            ["Drive time", "Shortest drive time"],
+          ],
+        },
+        after: ["The recommendation names the key that decided it, in one sentence."],
+      },
+      {
+        id: "map",
+        label: "The map",
+        title: "48 hours of weather, scrubbed at 60 fps.",
+        paragraphs: [
+          "The map colours each route by risk, with a tooltip on every checkpoint. A corridor weather heatmap has a 0–48h slider and a play button, and **lettered truck markers show where each route’s truck is at the selected hour**, so you can see whether it passes a spot before or after the weather does.",
+          "**All 49 forecast hours load in one request.** The map updates once per animation frame, outside React, and measured 60 fps.",
+        ],
+        block: {
+          kind: "stats",
+          items: [
+            ["49", "forecast hours in one request"],
+            ["60 fps", "measured while the slider animates"],
+            ["100", "Lighthouse in all four categories (desktop)"],
+          ],
+        },
+      },
+      {
+        id: "shipping",
+        label: "Testing & deploy",
+        title: "Tested, checked against real APIs, shipped as one service.",
+        paragraphs: [
+          "**178 backend tests at 99% coverage** (pytest), plus frontend unit tests (Vitest). GitHub Actions runs lint, type checks, tests and a Docker smoke test on every push.",
+          "Every external API was verified with real calls and saved fixtures, and the decisions are documented in the repo.",
+          "It runs on Render as **one Docker service**: Django serves the built React app. The weather API rate-limits per IP and the free host shares IPs, so weather goes through **a locked-down Cloudflare Worker proxy**.",
+        ],
+      },
+    ],
+    links: [
+      { label: "Live app", href: "https://weather-aware-truck-routing-utri.onrender.com" },
+      { label: "Code", href: "https://github.com/amarabdulrehman/weather-aware-truck-routing" },
+      { label: "Video walkthrough (8:44)", href: "https://www.loom.com/share/d5bcd33aaeb740d588c439042aa6021e" },
+    ],
+  },
   {
     slug: "meow-meow-ai-front-desk",
     name: "Meow Meow AI Front Desk",

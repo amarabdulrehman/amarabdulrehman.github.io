@@ -149,6 +149,13 @@ const PROJECTS: ProjectProfile[] = [
     link: "/work/meow-meow-ai-front-desk",
   },
   {
+    key: "truckrouting",
+    terms: ["Python", "Django", "REST APIs", "TypeScript", "React", "Tailwind CSS", "pytest", "Vitest", "Testing & CI", "Docker", "Git"],
+    proof: "Weather-Aware Truck Routing: Django + React app that compares 3 TomTom truck routes and recommends the safest using the forecast for the hour the truck reaches each point; 178 backend tests at 99% coverage, deployed as one Docker service",
+    why: (h) => `Full-stack work on ${h.slice(0, 4).join(", ")}: async Django API, React map at 60 fps, 178 backend tests at 99% coverage and CI with a Docker smoke test.`,
+    link: "/work/weather-aware-truck-routing",
+  },
+  {
     key: "autotwin",
     terms: ["Python", "FastAPI", "MQTT & IoT", "Flutter", "Realtime", "REST APIs"],
     proof: "AutoTwin: Unreal Engine 5.5 zero-trust sandbox with 50+ simulated agents, FastAPI + MQTT telemetry",
