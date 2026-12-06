@@ -1,5 +1,6 @@
 /** Renders a data-driven case study from lib/case-studies.ts. Each one has its own route folder under app/work. */
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Block, CaseCta, CaseHeader, Chapter, ChapterIndex, FactRow, MoreCaseStudies, Rich } from "@/components/case-study";
 import { Footer } from "@/components/sections";
@@ -50,6 +51,25 @@ export function CaseStudyView({ slug }: { slug: string }) {
                   {l.label} <ArrowUpRight className="size-3.5" />
                 </a>
               ))}
+            </div>
+          )}
+
+          {cs.image && (
+            <div className="mt-12 rounded-[22px] border border-line bg-[#1c1c1e] p-2 shadow-[0_40px_120px_-30px_color-mix(in_srgb,var(--accent)_35%,transparent)]">
+              <div className="mb-2 flex gap-1.5 px-2 pt-1" aria-hidden>
+                <span className="size-2.5 rounded-full bg-[#ff5f57]" />
+                <span className="size-2.5 rounded-full bg-[#febc2e]" />
+                <span className="size-2.5 rounded-full bg-[#28c840]" />
+              </div>
+              <Image
+                src={cs.image.src}
+                alt={cs.image.alt}
+                width={cs.image.width}
+                height={cs.image.height}
+                priority
+                sizes="(min-width: 1080px) 1016px, 100vw"
+                className="w-full rounded-[14px]"
+              />
             </div>
           )}
 
