@@ -37,6 +37,8 @@ export type CaseStudy = {
   links: Link[];
   /** shown under the title on share cards */
   ogTag: string;
+  /** homepage section whose card links here; the back link returns to it (default "hackathons") */
+  section?: "work" | "hackathons";
   /** optional screenshot under the links, framed like the ToffeeOS page */
   image?: { src: string; alt: string; width: number; height: number };
 };
@@ -57,9 +59,10 @@ export const caseStudies: CaseStudy[] = [
       ["Status", "Live app"],
     ],
     ogTag: "Take-home · Django + React · Live app",
+    section: "work",
     image: {
-      src: "/work/weather-aware-truck-routing.webp",
-      alt: "Buffalo to Cleveland with a 42,000 lb load: three truck routes on the map, lettered truck markers at the selected hour, the weather heatmap slider, and the recommended route with its one-sentence reason",
+      src: "/work/truck-routing-nashville-atlanta.webp",
+      alt: "Nashville to Atlanta with a 45,000 lb load: three truck routes coloured from Low to No Travel, a storm over Chattanooga on the weather heatmap, lettered truck markers two hours after departure, and the all-clear Route B recommended",
       width: 1456,
       height: 827,
     },

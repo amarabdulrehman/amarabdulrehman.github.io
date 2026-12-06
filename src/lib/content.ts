@@ -123,18 +123,6 @@ export const lately: {
   caseStudy?: string;
 }[] = [
   {
-    kicker: "Take-home · Dec 2026",
-    title: "Weather-Aware Truck Routing",
-    body: "Plans a truck trip, compares 3 truck routes and recommends the safest one, using the weather forecast for the hour the truck actually reaches each point, plus the load weight. Risk-coloured map with a 0–48h weather heatmap that animates at 60 fps; 178 backend tests at 99% coverage. A take-home for a Full Stack Developer role, about 12 hours of work.",
-    tech: "Django · React · TypeScript · TomTom · Open-Meteo · Docker",
-    caseStudy: "/work/weather-aware-truck-routing",
-    links: [
-      { label: "Live app", href: "https://weather-aware-truck-routing-utri.onrender.com" },
-      { label: "Video", href: "https://www.loom.com/share/d5bcd33aaeb740d588c439042aa6021e" },
-      { label: "Code", href: "https://github.com/amarabdulrehman/weather-aware-truck-routing" },
-    ],
-  },
-  {
     kicker: "Hackathon · Nov 2026",
     badge: "1st Runner-Up",
     title: "Meow Meow AI Front Desk",
@@ -189,6 +177,22 @@ export const recruitAI = {
     { name: "Candidate 0256", score: 74 },
   ],
   matched: ["python", "fastapi", "postgresql", "docker", "pytest"],
+};
+
+/** Wide feature card in Selected work, with the route map as its visual. */
+export const truckRouting = {
+  kicker: "Full-stack · Take-home · Dec 2026",
+  title: "Weather-Aware Truck Routing",
+  body: "Plans a truck trip, compares 3 truck routes and recommends the safest one, using the weather forecast for the hour the truck actually reaches each point, plus the load weight. The map colours every route by risk, and a 0–48h weather heatmap animates at 60 fps. 178 backend tests at 99% coverage. A take-home for a Full Stack Developer role, about 12 hours of work.",
+  tech: "Django · React · TypeScript · TomTom · Open-Meteo · Docker",
+  image: "/work/truck-routing-nashville-atlanta.webp",
+  imageAlt: "Three truck routes from Nashville to Atlanta coloured from Low to No Travel, with a storm over Chattanooga on the weather heatmap and the all-clear Route B recommended",
+  caseStudy: "/work/weather-aware-truck-routing",
+  links: [
+    { label: "Live app", href: "https://weather-aware-truck-routing-utri.onrender.com" },
+    { label: "Video", href: "https://www.loom.com/share/d5bcd33aaeb740d588c439042aa6021e" },
+    { label: "Code", href: "https://github.com/amarabdulrehman/weather-aware-truck-routing" },
+  ],
 };
 
 export type ProjectVisual = "autotwin" | "dentalos" | "echallan";
@@ -377,7 +381,7 @@ export const projectTech: Record<ProjectKey, { title: string; anchor: string; te
   meowmeow: { title: "Meow Meow AI Front Desk", anchor: "hackathons", tech: ["n8n", "Gemini API", "Google Sheets / Gmail APIs"] },
   truckrouting: {
     title: "Weather-Aware Truck Routing",
-    anchor: "hackathons",
+    anchor: "work",
     tech: ["Python", "Django", "TypeScript", "React", "Tailwind CSS", "pytest", "Vitest", "Docker", "Git"],
   },
   autotwin: { title: "AutoTwin", anchor: "work", tech: ["Python", "FastAPI", "Flutter", "Git"] },

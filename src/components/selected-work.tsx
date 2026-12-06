@@ -4,7 +4,8 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
-import { projects, recruitAI, type ProjectVisual } from "@/lib/content";
+import { projects, recruitAI, truckRouting, type ProjectVisual } from "@/lib/content";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { highlightClass, useProjectHighlight } from "./app-state";
 import { useChat } from "./chat/chat-context";
@@ -211,6 +212,65 @@ function RecruitAIFrame({ children }: { children: ReactNode }) {
   return <div className={cn("bezel", highlightClass(hl))}>{children}</div>;
 }
 
+/** Wide card: the route map is the visual, so it gets most of the width. */
+function TruckRoutingFeature() {
+  const hl = useProjectHighlight("truckrouting");
+  const t = truckRouting;
+  return (
+    <Reveal>
+      <div className={cn("bezel", highlightClass(hl))}>
+        <SpotlightCard className="bezel-core overflow-hidden p-3 sm:p-4">
+          <a
+            href={t.links[0].href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${t.title}: open the live app`}
+            className="block rounded-[18px] border border-line bg-[#1c1c1e] p-1.5 shadow-[0_40px_100px_-40px_color-mix(in_srgb,var(--accent)_45%,transparent)]"
+          >
+            <span className="mb-1.5 flex items-center gap-1.5 px-2 pt-1" aria-hidden>
+              <span className="size-2.5 rounded-full bg-[#ff5f57]" />
+              <span className="size-2.5 rounded-full bg-[#febc2e]" />
+              <span className="size-2.5 rounded-full bg-[#28c840]" />
+              <span className="ml-3 hidden truncate font-mono text-[11px] text-white/40 sm:inline">weather-aware-truck-routing-utri.onrender.com</span>
+            </span>
+            <Image
+              src={t.image}
+              alt={t.imageAlt}
+              width={1456}
+              height={827}
+              sizes="(min-width: 1080px) 1016px, 100vw"
+              className="w-full rounded-[12px]"
+            />
+          </a>
+          <div className="grid gap-6 px-3 pt-8 pb-4 sm:px-6 sm:pb-6 md:grid-cols-[1.35fr_1fr] md:gap-12">
+            <div>
+              <p className="eyebrow">{t.kicker}</p>
+              <h3 className="headline-md mt-2">{t.title}</h3>
+              <p className="mt-4 text-[16px] leading-relaxed text-muted">{t.body}</p>
+            </div>
+            <div className="flex flex-col justify-end">
+              <p className="font-mono text-[12px] leading-relaxed text-muted">{t.tech}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-[15px]">
+                <Link href={t.caseStudy} className="btn-primary group">
+                  Case study
+                  <span className="btn-icon">
+                    <ArrowRight className="size-4" />
+                  </span>
+                </Link>
+                {t.links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="link-arrow">
+                    {l.label} <ArrowUpRight className="size-3.5" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </SpotlightCard>
+      </div>
+    </Reveal>
+  );
+}
+
 function ProjectCard({ p, i }: { p: Project; i: number }) {
   const hl = useProjectHighlight(p.visual);
   return (
@@ -242,13 +302,13 @@ export function SelectedWork() {
       <div className="container-apple">
         <SectionHeader
           id="work"
-          meta={`${projects.length + 1} systems`}
+          meta={`${projects.length + 2} systems`}
           title={
             <>
               Systems I’ve engineered. <span className="text-muted">Beyond ToffeeOS.</span>
             </>
           }
-          summary="An NLP ranking engine, a 3D security simulation, multi-tenant clinic software and a computer-vision pipeline: Python, AI and full-stack work, end to end."
+          summary="An NLP ranking engine, a weather-aware truck router, a 3D security simulation, multi-tenant clinic software and a computer-vision pipeline: Python, AI and full-stack work, end to end."
         />
 
         {/* RecruitAI feature */}
@@ -271,6 +331,10 @@ export function SelectedWork() {
           </SpotlightCard>
           </RecruitAIFrame>
         </Reveal>
+
+        <div className="mt-3">
+          <TruckRoutingFeature />
+        </div>
 
         <ul className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((p, i) => (

@@ -10,6 +10,7 @@ import {
   profile,
   projects,
   recruitAI,
+  truckRouting,
   productionStats,
   stack,
   stats,
@@ -85,6 +86,7 @@ export function buildSystemPrompt(): string {
   push();
   push("SELECTED PROJECTS");
   push(`- ${recruitAI.title} (${recruitAI.kicker}): ${recruitAI.body} Tech: ${recruitAI.tech}. Live demo: ${recruitAI.demo}`);
+  push(`- ${truckRouting.title} (${truckRouting.kicker}): ${truckRouting.body} Tech: ${truckRouting.tech}. Case study: ${profile.site}${truckRouting.caseStudy}. Links: ${truckRouting.links.map((l) => `${l.label} ${l.href}`).join(", ")}`);
   projects.forEach((p) => push(`- ${p.title} (${p.kicker}${p.badge ? `, ${p.badge}` : ""}): ${p.body} Tech: ${p.tech}.${p.links.length ? " Links: " + p.links.map((l) => `${l.label} ${l.href}`).join(", ") : ""}`));
   push("Older and coursework projects (not on the page; mention only if asked):");
   archiveProjects.forEach((p) => push(`- ${p.title}: ${p.body}`));

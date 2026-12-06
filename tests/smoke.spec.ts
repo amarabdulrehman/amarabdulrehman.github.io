@@ -62,10 +62,10 @@ test("testimonials section only shows when there are real quotes", async ({ page
   await expect(page.locator("section#kind-words")).toHaveCount(testimonials.length ? 1 : 0);
 });
 
-test("hackathon cards link to their case studies", async ({ page }) => {
+test("homepage cards link to their case studies", async ({ page }) => {
   await page.goto("/");
   for (const cs of caseStudies) {
-    await expect(page.locator(`#hackathons a[href="/work/${cs.slug}"]`)).toHaveCount(1);
+    await expect(page.locator(`#${cs.section ?? "hackathons"} a[href="/work/${cs.slug}"]`)).toHaveCount(1);
   }
 });
 

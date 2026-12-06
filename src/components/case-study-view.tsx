@@ -30,7 +30,7 @@ export function CaseStudyView({ slug }: { slug: string }) {
 
   return (
     <>
-      <CaseHeader back="/#hackathons" />
+      <CaseHeader back={`/#${cs.section ?? "hackathons"}`} />
       <main id="main">
         <article className="container-apple pt-16 pb-24 sm:pt-24">
           <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
