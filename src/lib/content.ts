@@ -162,6 +162,27 @@ export const lately: {
     tech: "n8n · Gemini · Gmail · Google Sheets",
     links: [],
   },
+  {
+    kicker: "Automation · Dec 2026",
+    title: "Speed-to-Lead",
+    body: "Built for local service businesses like med spas and clinics. A new enquiry gets a personal SMS within seconds, the contact lands in GoHighLevel with the right tags, and if the AI model is slow or a call fails, a safe reply still goes out and the owner gets an alert. 16 n8n nodes, 15 passing tests and a one-page handover.",
+    tech: "n8n · LLM API · GoHighLevel API",
+    links: [],
+  },
+  {
+    kicker: "Automation · Dec 2026",
+    title: "Clinic sync: Cliniko to GoHighLevel",
+    body: "Moves a clinic’s patient automations onto GoHighLevel. Every 5 minutes it reads changed appointments from Cliniko, works out what happened (booked, moved, cancelled, no-show, attended) and tags the patient, so each reminder, follow-up and recall runs from its tag. Cleans phone numbers, only markets to patients who opted in, and retries anyone a failed call missed. 21 passing tests.",
+    tech: "n8n · Cliniko API · GoHighLevel API",
+    links: [],
+  },
+  {
+    kicker: "Code audit · Dec 2026",
+    title: "Money-path audit tool",
+    body: "Scans every branch of a Next.js, Supabase and Stripe codebase and lists each place that can create an order or a payment, then flags what costs money: missing idempotency keys, unverified webhooks, prices taken from the request and service-role keys shipped to the app. It found all 6 bugs planted in its test repos.",
+    tech: "Node.js · Supabase · Stripe",
+    links: [],
+  },
 ];
 
 export const recruitAI = {
@@ -332,6 +353,7 @@ export const botExtras: string[] = [
   "Also built a construction-tracking desktop app with cloud backup.",
   "Also built amnawebart.vercel.app, a gallery and portfolio site for Amna Mir, a painter in Islamabad who sells original paintings and hand-painted gifts.",
   "Lead Desk replies to each enquiry in the customer's language (English, Roman Urdu or Arabic) in 6–9 seconds.",
+  "In December 2026 he built three focused builds as samples for client briefs: Speed-to-Lead (n8n + GoHighLevel SMS follow-up with fallbacks, 15 tests), a Cliniko-to-GoHighLevel clinic sync (21 tests) and a money-path audit tool for Next.js + Supabase + Stripe codebases. They are built and tested, not yet deployed for a client.",
   // Status of specific projects (answer plainly if asked)
   "Lead Desk (the n8n lead-scoring and auto-reply workflow) is built and tested, not yet deployed to a client. If asked whether a real client uses it, say exactly that: \"It's built and tested, not yet deployed to a client.\"",
   "Next, he wants to build AI agents and vision systems that small businesses can actually rely on with real customers, in the languages those customers speak.",
