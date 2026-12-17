@@ -1,5 +1,10 @@
 # amarabdurrehman.me
 
+[![CI](https://github.com/amarabdulrehman/amarabdulrehman.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/amarabdulrehman/amarabdulrehman.github.io/actions/workflows/ci.yml)
+[![Live](https://img.shields.io/badge/live-amarabdurrehman.me-5b5bd6)](https://amarabdurrehman.me)
+
+[![amarabdurrehman.me home page with the Ask Amar assistant](docs/site-preview.jpg)](https://amarabdurrehman.me)
+
 Portfolio of **Amar Abdur Rehman**, a full-stack and Python engineer. It's an Apple-inspired, scroll-animated site with **Ask Amar**, an AI assistant that answers recruiters' questions from the portfolio content.
 
 **Stack:** Next.js (App Router) · TypeScript · Tailwind CSS v4 · Motion · Google Gemini · Vercel
