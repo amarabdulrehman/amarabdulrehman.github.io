@@ -123,6 +123,16 @@ export const lately: {
   caseStudy?: string;
 }[] = [
   {
+    kicker: "Product · Dec 2026",
+    title: "2027 Life OS",
+    body: "My own planner for 2027, in a clean Apple style: an Inbox, a 15-minute time grid you drag tasks onto, morning and evening routines, habits with weekly targets, health, money, journal, goals and a 30-day insights page. Every field carries its own timestamp, so edits from a laptop and a phone merge instead of overwriting each other. The full version adds an AI day planner, plain-language capture and Google Calendar sync.",
+    tech: "JavaScript · CSS · Motion",
+    links: [
+      { label: "Live demo", href: "https://personal-planner-2027.vercel.app" },
+      { label: "Code", href: "https://github.com/amarabdulrehman/life-os-2027" },
+    ],
+  },
+  {
     kicker: "Hackathon · Nov 2026",
     badge: "1st Runner-Up",
     title: "Meow Meow AI Front Desk",
