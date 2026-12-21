@@ -319,6 +319,7 @@ export const websites: Website[] = [
 ];
 
 export const experience = [
+  { period: "Sep 2025 – now", role: "Full-Stack & AI Engineer", org: "Finova Solutions · remote", body: "Voice and chat AI agents in production: the Python backend and LLM tool calling for a US insurance verification agent, outbound and inbound voice agents for AdvanzaTech (UAE), work on the Awaaz Labs platform, and the Next.js company website." },
   { period: "2024 – now", role: "Founder", org: "Krimsols", body: "Websites, restaurant software and AI tools for cafés, restaurants and small businesses. 20+ clients." },
   { period: "Jul – Sep 2026", role: "AI/ML Intern", org: "GOFTECH Solutions · remote", body: "Built RecruitAI; data preprocessing, ML models in Python and batch processing at scale." },
   { period: "Mar – Apr 2025", role: "Python Developer Intern", org: "CodeAlpha · remote", body: "Python automation and scripting on real-world projects, with SQL." },
@@ -351,9 +352,14 @@ export const botExtras: string[] = [
   "Available now, with no notice period, for full-time or contract roles. Works remotely from Islamabad (Pakistan Standard Time, UTC+5) and is open to working US, UK or EU hours.",
   "Happy to start with a paid trial project to prove himself. Paid internships are fine; he doesn't do unpaid work.",
   // Story
-  "Has built software for real clients for about 3 years: web developer at Evangeline Media (2023–2025), then founded Krimsols, a software company in Islamabad that has delivered work for 20+ clients since 2024.",
+  "Has built software for real clients for about 3 years: web developer at Evangeline Media (2023–2025), then founded Krimsols, a software company in Islamabad that has delivered work for 20+ clients since 2024. Since September 2025 he has also worked remotely as a Full-Stack & AI Engineer at Finova Solutions.",
   "He started Krimsols because local businesses were running on paper and WhatsApp and he knew he could build them something better. That's how ToffeeOS was born.",
   "Graduates with a BS in Computer Science from COMSATS University Islamabad in July 2027, while running Krimsols.",
+  // Finova Solutions
+  "Since September 2025 Amar has worked remotely from Islamabad as a Full-Stack & AI Engineer at Finova Solutions (https://finovasolutions.tech), an agentic AI studio that builds AI agents for clients in the US, the Gulf and Pakistan.",
+  "At Finova, Amar built the Python backend and LLM tool calling for the insurance verification voice agent used by Sirius Solutions, a US healthcare billing company. The team reports it makes about 50 verifications a day, up from 20 by hand.",
+  "At Finova, Amar worked on AdvanzaTech's (UAE) outbound sales voice agent, which booked 70 meetings in its second month, and its inbound lead-qualification voice agent. Both run on Awaaz Labs, Finova's voice and chat agent platform (Urdu, Arabic, English, Hindi), which he also builds on. He also built Finova's Next.js company website with its live demo agent.",
+  "The Finova numbers are team results: describe Amar's part as stated here, and never say he built those agents alone.",
   // How he works
   "ToffeeOS: Amar built and maintains it, and shipped it to two real cafés where it runs in production. Never describe it as built solo or by himself.",
   "Ships fast because he builds with AI coding agents like Claude Code every day.",
