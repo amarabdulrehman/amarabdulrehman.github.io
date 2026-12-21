@@ -322,7 +322,6 @@ export const experience = [
   { period: "Sep 2025 – now", role: "Full-Stack & AI Engineer", org: "Finova Solutions · remote", body: "Voice and chat AI agents in production: the Python backend and LLM tool calling for a US insurance verification agent, outbound and inbound voice agents for AdvanzaTech (UAE), work on the Awaaz Labs platform, and the Next.js company website." },
   { period: "2024 – now", role: "Founder", org: "Krimsols", body: "Websites, restaurant software and AI tools for cafés, restaurants and small businesses. 20+ clients." },
   { period: "Jul – Sep 2026", role: "AI/ML Intern", org: "GOFTECH Solutions · remote", body: "Built RecruitAI; data preprocessing, ML models in Python and batch processing at scale." },
-  { period: "Mar – Apr 2025", role: "Python Developer Intern", org: "CodeAlpha · remote", body: "Python automation and scripting on real-world projects, with SQL." },
   { period: "Nov 2023 – Nov 2025", role: "Web Developer", org: "Evangeline Media", body: "Part-time web development and social media." },
   { period: "2023 – 2027", role: "BS Computer Science", org: "COMSATS University Islamabad", body: "Final year, graduating July 2027. Coursework includes Parallel and Distributed Computing and Advanced Web Development." },
 ];
