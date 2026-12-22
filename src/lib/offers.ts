@@ -77,7 +77,7 @@ export const offers: Offer[] = [
         kind: "stats",
         items: [
           ["20+", "clients since 2024"],
-          ["~5,000", "real orders on ToffeeOS"],
+          ["5,000+", "real orders on ToffeeOS"],
           ["561", "tests per ToffeeOS release"],
         ],
       },
@@ -128,12 +128,12 @@ export const offers: Offer[] = [
       title: "We’ve taken a product from a blank repo to real orders.",
       paragraphs: [
         "**ToffeeOS** is a multi-tenant restaurant platform Amar built from scratch and still maintains: POS, kitchen display, inventory, delivery riders, QR table ordering and reports. It’s used at **SPILL and Loom, two cafés in Bahawalpur**.",
-        "It has processed **~5,000 real orders and ~4,500 payments**. **333 Playwright end-to-end and 228 Vitest unit tests** run before every release, and they caught a Prisma transaction timeout before it reached production.",
+        "It has processed **5,000+ real orders and ~4,500 payments**. **333 Playwright end-to-end and 228 Vitest unit tests** run before every release, and they caught a Prisma transaction timeout before it reached production.",
       ],
       block: {
         kind: "stats",
         items: [
-          ["~5,000", "real orders"],
+          ["5,000+", "real orders"],
           ["~4,500", "real payments"],
           ["561", "tests per release"],
         ],

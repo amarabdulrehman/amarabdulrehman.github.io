@@ -14,7 +14,7 @@ export const STATIC_PULSE: Pulse = {
   source: "static",
   label: "SPILL & Loom POS",
   status: "in-production",
-  orders: "~5,000 orders processed",
+  orders: "5,000+ orders processed",
   failedSyncs: null,
   updatedAt: null,
 };
