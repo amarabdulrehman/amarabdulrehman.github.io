@@ -18,7 +18,7 @@ const ORDERS = ordersPerDay.value;
 export const profile = {
   name: "Amar Abdur Rehman",
   firstName: "Amar",
-  role: "Full-Stack & Python Engineer",
+  role: "Full-Stack & AI Engineer",
   location: "Islamabad, Pakistan",
   email: "amar@amarabdurrehman.me",
   linkedin: "https://www.linkedin.com/in/amarabdurrehman/",
@@ -36,12 +36,12 @@ export const profile = {
   graduation: "July 2027",
   headline: "Software that real businesses run on.",
   intro:
-    `I’m Amar, a final-year CS student at COMSATS Islamabad. ToffeeOS, the restaurant system I built, is used at SPILL and Loom, two cafés in Bahawalpur (~5,000 real orders so far), and I’ve shipped software for 20+ clients since 2024.`,
+    `I’m Amar, a final-year CS student at COMSATS Islamabad. ToffeeOS, the restaurant system I built, is used at SPILL and Loom, two cafés in Bahawalpur (5,000+ real orders so far), and I’ve shipped software for 20+ clients since 2024.`,
 };
 
 /** The hero's code-style status card. Only facts stated elsewhere on the site. */
 export const config: { key: string; value: string | string[] }[] = [
-  { key: "role", value: "Full-stack & Python engineer" },
+  { key: "role", value: "Full-stack & AI engineer" },
   { key: "based", value: "Islamabad, PK · UTC+5" },
   { key: "status", value: "Open to remote roles · full-time or contract" },
   { key: "shipping", value: ["ToffeeOS", "RecruitAI", "Meow Meow AI"] },
@@ -56,7 +56,7 @@ export const config: { key: string; value: string | string[] }[] = [
 export const stats = [
   ORDERS
     ? { value: ORDERS, label: "orders a day on ToffeeOS" }
-    : { value: "~5,000", label: "real orders processed on ToffeeOS" },
+    : { value: "5,000+", label: "real orders processed on ToffeeOS" },
   { value: "561", label: "automated tests before every release" },
   { value: "1,000", label: "resumes ranked in a single batch" },
   { value: "20+", label: "clients since 2024" },
@@ -72,7 +72,7 @@ export const proof = [
 /** The "About" bento numbers: production depth that complements the hero stats. */
 export const productionStats = [
   { value: "2", label: "cafés use ToffeeOS: SPILL and Loom, Bahawalpur" },
-  { value: "~5,000", label: "real orders processed in production" },
+  { value: "5,000+", label: "real orders processed in production" },
   { value: "~4,500", label: "real payments processed in production" },
   { value: "3 yrs", label: "shipping software for clients" },
 ];
@@ -104,7 +104,7 @@ export const flagship = {
     { value: "2", label: "cafés use it: SPILL and Loom" },
     ORDERS
       ? { value: ORDERS, label: "orders a day" }
-      : { value: "~5,000", label: "real orders processed" },
+      : { value: "5,000+", label: "real orders processed" },
     { value: "561", label: "tests before every release" },
   ],
   stack: ["Next.js", "TypeScript", "Prisma", "Supabase", "Playwright", "Vercel"],
@@ -320,9 +320,9 @@ export const websites: Website[] = [
 
 export const experience = [
   { period: "Sep 2025 – now", role: "Full-Stack & AI Engineer", org: "Finova Solutions · remote", body: "Voice and chat AI agents in production: the Python backend and LLM tool calling for a US insurance verification agent, outbound and inbound voice agents for AdvanzaTech (UAE), work on the Awaaz Labs platform, and the Next.js company website." },
-  { period: "2024 – now", role: "Founder", org: "Krimsols", body: "Websites, restaurant software and AI tools for cafés, restaurants and small businesses. 20+ clients." },
-  { period: "Jul – Sep 2026", role: "AI/ML Intern", org: "GOFTECH Solutions · remote", body: "Built RecruitAI; data preprocessing, ML models in Python and batch processing at scale." },
-  { period: "Nov 2023 – Nov 2025", role: "Web Developer", org: "Evangeline Media", body: "Part-time web development and social media." },
+  { period: "Jun 2024 – now", role: "Founder & Lead Full-Stack Engineer", org: "Krimsols", body: "Websites, restaurant software and AI tools for cafés, restaurants and small businesses. 20+ clients." },
+  { period: "Jul – Sep 2026", role: "AI/ML Engineering Intern", org: "GOFTECH Solutions · remote", body: "Built RecruitAI; data preprocessing, ML models in Python and batch processing at scale." },
+  { period: "Nov 2023 – Nov 2025", role: "Web Developer", org: "Evangeline Media", body: "Delivered 15+ responsive client websites, part-time alongside university." },
   { period: "2023 – 2027", role: "BS Computer Science", org: "COMSATS University Islamabad", body: "Final year, graduating July 2027. Coursework includes Parallel and Distributed Computing and Advanced Web Development." },
 ];
 
@@ -331,7 +331,7 @@ export const stack = [
   { group: "Web", items: ["Next.js", "React", "Node.js", "Tailwind CSS"] },
   { group: "APIs", items: ["FastAPI", "Django", "Flask"] },
   { group: "Data", items: ["PostgreSQL", "Supabase", "Prisma"] },
-  { group: "AI & Automation", items: ["n8n", "Gemini API", "Google Sheets / Gmail APIs", "Claude Code"] },
+  { group: "AI & Automation", items: ["n8n", "Gemini API", "Google Sheets / Gmail APIs"] },
   { group: "Testing", items: ["Playwright", "Vitest", "pytest"] },
   { group: "ML & Vision", items: ["PyTorch", "OpenCV"] },
   { group: "Mobile", items: ["Flutter"] },
@@ -361,10 +361,10 @@ export const botExtras: string[] = [
   "The Finova numbers are team results: describe Amar's part as stated here, and never say he built those agents alone.",
   // How he works
   "ToffeeOS: Amar built and maintains it, and shipped it to two real cafés where it runs in production. Never describe it as built solo or by himself.",
-  "Ships fast because he builds with AI coding agents like Claude Code every day.",
+  "Ships fast because he builds with AI coding tools every day, and tests what they produce.",
   "Tests before he trusts: his automations retry on failure, check AI output before anything goes out, and alert a person when something breaks.",
   // Proudest work and what's next
-  "ToffeeOS (Next.js, TypeScript, Postgres) has processed about 5,000 real orders and 4,500 real payments in production.",
+  "ToffeeOS (Next.js, TypeScript, Postgres) has processed 5,000+ real orders and about 4,500 real payments in production.",
   "Also built a construction-tracking desktop app with cloud backup.",
   "Also built amnawebart.vercel.app, a gallery and portfolio site for Amna Mir, a painter in Islamabad who sells original paintings and hand-painted gifts.",
   "Lead Desk replies to each enquiry in the customer's language (English, Roman Urdu or Arabic) in 6–9 seconds.",

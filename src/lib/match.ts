@@ -123,7 +123,7 @@ const PROJECTS: ProjectProfile[] = [
   {
     key: "toffeeos",
     terms: ["TypeScript", "JavaScript", "Next.js", "React", "Node.js", "PostgreSQL", "Supabase", "Prisma", "Playwright", "Vitest", "Testing & CI", "Realtime", "Multi-tenant SaaS", "Vercel", "REST APIs", "Product ownership", "Git"],
-    proof: "ToffeeOS: multi-tenant café POS used at SPILL and Loom, two cafés in Bahawalpur (~5,000 real orders so far), gated by 561 automated tests",
+    proof: "ToffeeOS: multi-tenant café POS used at SPILL and Loom, two cafés in Bahawalpur (5,000+ real orders so far), gated by 561 automated tests",
     why: (h) => `Production proof for ${h.slice(0, 4).join(", ")}: I built and maintain it; used at SPILL and Loom, with 333 Playwright + 228 Vitest tests before every release.`,
     link: "/work/toffeeos",
   },

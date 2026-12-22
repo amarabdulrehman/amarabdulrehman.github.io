@@ -7,7 +7,7 @@ import { flagship, productionStats, profile } from "@/lib/content";
 
 const title = "ToffeeOS case study";
 const description =
-  "How Amar Abdur Rehman designed, built, tested and shipped ToffeeOS, a multi-tenant café POS used at SPILL and Loom, two cafés in Bahawalpur, with ~5,000 real orders processed.";
+  "How Amar Abdur Rehman designed, built, tested and shipped ToffeeOS, a multi-tenant café POS used at SPILL and Loom, two cafés in Bahawalpur, with 5,000+ real orders processed.";
 
 export const metadata: Metadata = {
   title: `${title} | ${profile.name}`,
@@ -72,7 +72,7 @@ export default function ToffeeOSCaseStudy() {
           </h1>
           <p className="lede mt-6 max-w-2xl text-pretty">
             How I designed, built, tested and shipped a multi-tenant point-of-sale system used at SPILL and Loom, two cafés in
-            Bahawalpur, while finishing my CS degree. ~5,000 real orders and ~4,500 payments so far.
+            Bahawalpur, while finishing my CS degree. 5,000+ real orders and ~4,500 payments so far.
           </p>
 
           <FactRow
