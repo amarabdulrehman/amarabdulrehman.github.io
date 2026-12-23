@@ -122,6 +122,28 @@ function DentalOSSchema() {
   );
 }
 
+const CALL = ["Caller speaks", "LLM picks a tool", "Backend checks the record", "Agent answers or books"];
+
+function VoiceCallFlow() {
+  return (
+    <div className="grid h-full content-center p-4 sm:p-5">
+      <ol aria-label="Call flow: Caller speaks, LLM picks a tool, Backend checks the record, Agent answers or books" className="grid gap-1">
+        {CALL.map((step, i) => (
+          <Fragment key={step}>
+            <li className="flex items-center gap-3">
+              <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-accent/10 font-mono text-[10px] font-semibold text-accent-text">
+                {i + 1}
+              </span>
+              <Node hot={i === CALL.length - 1}>{step}</Node>
+            </li>
+            {i < CALL.length - 1 && <li aria-hidden className="ml-3 h-1.5 w-px bg-line" />}
+          </Fragment>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 const STEPS = ["Camera Frame", "Seatbelt Detection", "OCR Plate Read", "Challan Dispatch"];
 
 function EChallanPipeline() {
@@ -145,6 +167,7 @@ function EChallanPipeline() {
 }
 
 const DIAGRAMS: Record<ProjectVisual, () => ReactNode> = {
+  voice: VoiceCallFlow,
   autotwin: AutoTwinDiagram,
   dentalos: DentalOSSchema,
   echallan: EChallanPipeline,
@@ -308,7 +331,7 @@ export function SelectedWork() {
               Systems I’ve engineered. <span className="text-muted">Beyond ToffeeOS.</span>
             </>
           }
-          summary="An NLP ranking engine, a weather-aware truck router, a 3D security simulation, multi-tenant clinic software and a computer-vision pipeline: Python, AI and full-stack work, end to end."
+          summary="Production voice agents, an NLP ranking engine, a weather-aware truck router, a 3D security simulation, multi-tenant clinic software and a computer-vision pipeline: Python, AI and full-stack work, end to end."
         />
 
         {/* RecruitAI feature */}
@@ -336,9 +359,9 @@ export function SelectedWork() {
           <TruckRoutingFeature />
         </div>
 
-        <ul className="mt-3 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-3 grid gap-3 md:grid-cols-2">
           {projects.map((p, i) => (
-            <li key={p.title} className={i === projects.length - 1 ? "md:col-span-2 lg:col-span-1" : undefined}>
+            <li key={p.title}>
               <ProjectCard p={p} i={i} />
             </li>
           ))}

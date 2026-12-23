@@ -32,8 +32,8 @@ export function ViewToggle({ className, compact }: { className?: string; compact
   const app = useAppOptional();
   if (!app) return null;
   const opts = [
-    { on: false, label: "Full Story", short: "Full" },
-    { on: true, label: "15s Recruiter Mode", short: "15s" },
+    { on: false, label: "Full Story", short: "Full story" },
+    { on: true, label: "15s Recruiter Mode", short: "15s view" },
   ];
   return (
     <div role="group" aria-label="View" className={cn("flex rounded-full bg-fg/[0.06] p-0.5", className)}>

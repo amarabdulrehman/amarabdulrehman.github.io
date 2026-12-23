@@ -36,7 +36,7 @@ export const profile = {
   graduation: "July 2027",
   headline: "Software that real businesses run on.",
   intro:
-    `I’m Amar, a final-year CS student at COMSATS Islamabad. ToffeeOS, the restaurant system I built, is used at SPILL and Loom, two cafés in Bahawalpur (5,000+ real orders so far), and I’ve shipped software for 20+ clients since 2024.`,
+    `I’m Amar, a full-stack and AI engineer in Islamabad. At Finova Solutions I build AI voice agents for clients in the US and UAE. I also built ToffeeOS, restaurant software used at SPILL and Loom (5,000+ real orders so far). 20+ clients since 2024, graduating BS CS in July 2027.`,
 };
 
 /** The hero's code-style status card. Only facts stated elsewhere on the site. */
@@ -226,7 +226,7 @@ export const truckRouting = {
   ],
 };
 
-export type ProjectVisual = "autotwin" | "dentalos" | "echallan";
+export type ProjectVisual = "voice" | "autotwin" | "dentalos" | "echallan";
 
 /**
  * Selected work under RecruitAI. Each card has a visual slot and a link slot:
@@ -244,6 +244,16 @@ export const projects: {
   image?: string;
   links: Link[];
 }[] = [
+  {
+    kicker: "Production AI · Finova Solutions",
+    badge: "In production",
+    title: "AI voice agents",
+    body: "Python backend and LLM tool calling for a US insurance verification voice agent, raising verifications from 20 to about 50 a day. Outbound and inbound lead-qualification agents for a UAE client that booked 70 meetings in month two. Built on Awaaz Labs, a voice and chat agent platform in 4 languages.",
+    tech: "Python · LLM tool calling · Voice AI",
+    visual: "voice",
+    visualLabel: "Call flow",
+    links: [],
+  },
   {
     kicker: "Final-year project · Simulation",
     title: "AutoTwin",
@@ -405,7 +415,7 @@ export const suggestedQuestions = [
  * Which tools each featured project actually uses (labels match `stack` items).
  * Drives the Stack filter and the Role-Fit Matcher, so keep it truthful.
  */
-export type ProjectKey = "toffeeos" | "recruitai" | "leaddesk" | "meowmeow" | "truckrouting" | "autotwin" | "dentalos" | "echallan";
+export type ProjectKey = "toffeeos" | "voice" | "recruitai" | "leaddesk" | "meowmeow" | "truckrouting" | "autotwin" | "dentalos" | "echallan";
 
 export const projectTech: Record<ProjectKey, { title: string; anchor: string; tech: string[] }> = {
   toffeeos: {
@@ -413,6 +423,7 @@ export const projectTech: Record<ProjectKey, { title: string; anchor: string; te
     anchor: "toffeeos",
     tech: ["TypeScript", "Next.js", "React", "Node.js", "PostgreSQL", "Supabase", "Prisma", "Playwright", "Vitest", "Git", "Vercel"],
   },
+  voice: { title: "AI voice agents", anchor: "work", tech: ["Python"] },
   recruitai: { title: "RecruitAI", anchor: "work", tech: ["Python", "Flask", "Git", "Vercel"] },
   leaddesk: { title: "Lead Desk", anchor: "hackathons", tech: ["n8n", "Gemini API", "Google Sheets / Gmail APIs"] },
   meowmeow: { title: "Meow Meow AI Front Desk", anchor: "hackathons", tech: ["n8n", "Gemini API", "Google Sheets / Gmail APIs"] },
