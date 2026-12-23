@@ -41,7 +41,7 @@ export function Glance() {
           meta="Islamabad · UTC+5"
           title={
             <>
-              Engineer, founder, <span className="text-muted">final-year student.</span>
+              Engineer and founder, <span className="text-muted">shipping AI agents.</span>
             </>
           }
           summary="I founded Krimsols, which builds websites, restaurant software and AI tools for cafés, restaurants and small businesses, and I’m finishing my CS degree at COMSATS."
