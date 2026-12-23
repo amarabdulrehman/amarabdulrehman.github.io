@@ -81,7 +81,7 @@ export const flagship = {
   name: "ToffeeOS",
   tagline: "Restaurant software used at SPILL and Loom, two cafés in Bahawalpur.",
   summary:
-    "Multi-tenant restaurant software used at SPILL and Loom in Bahawalpur: the till, the kitchen screen, inventory, delivery riders, QR table ordering and reports.",
+    "One multi-tenant system for the till, the kitchen screen, inventory, delivery riders, QR table ordering and reports.",
   url: "https://toffeeos.com/",
   caseStudy: "/work/toffeeos",
   caseStudyPdf: "/toffeeos-case-study.pdf",
